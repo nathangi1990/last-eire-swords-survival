@@ -1,0 +1,32 @@
+name: Acquire Swords maps
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install extraction tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+          python -m pip install osmium==4.1.1
+      - name: Download public OSM extract
+        run: curl --fail --location --retry 2 --max-time 300 https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf -o /tmp/ireland.osm.pbf
+      - name: Extract provisional game regions
+        run: |
+          osmium extract -b -6.2565,53.4357,-6.1797,53.4837 /tmp/ireland.osm.pbf -o /tmp/town.osm.pbf
+          osmium extract -b -6.2514,53.436,-6.2226,53.454 /tmp/ireland.osm.pbf -o /tmp/ridge.osm.pbf
+          python tools/extract_geofabrik.py /tmp/town.osm.pbf assets/maps/town.json
+          python tools/extract_geofabrik.py /tmp/ridge.osm.pbf assets/maps/ridge.json
+      - name: Commit validated extracts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/maps/town.json assets/maps/ridge.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Store Swords OSM geometry extracts"
+          git push
