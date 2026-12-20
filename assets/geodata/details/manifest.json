@@ -1,0 +1,201 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "timestamp": {
+    "source": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+  },
+  "maps": {
+    "town": {
+      "elements": 13281,
+      "bytes": 3571718,
+      "types": {
+        "node": 4784,
+        "way": 8483,
+        "relation": 14
+      },
+      "tags": {
+        "highway": 5642,
+        "barrier": 2345,
+        "amenity": 559,
+        "natural": 2395,
+        "leisure": 248,
+        "roof:shape": 821,
+        "landuse": 441,
+        "building:levels": 1710,
+        "building:material": 31
+      }
+    },
+    "ridge": {
+      "elements": 4405,
+      "bytes": 919106,
+      "types": {
+        "node": 2022,
+        "way": 2376,
+        "relation": 7
+      },
+      "tags": {
+        "highway": 2034,
+        "barrier": 991,
+        "natural": 1041,
+        "amenity": 121,
+        "landuse": 106,
+        "building:levels": 98,
+        "leisure": 25,
+        "roof:shape": 42
+      }
+    },
+    "rivervalley": {
+      "elements": 3696,
+      "bytes": 683762,
+      "types": {
+        "node": 1829,
+        "way": 1866,
+        "relation": 1
+      },
+      "tags": {
+        "highway": 1548,
+        "amenity": 61,
+        "barrier": 946,
+        "natural": 1002,
+        "landuse": 40,
+        "leisure": 20,
+        "building:levels": 84,
+        "roof:shape": 26
+      }
+    },
+    "boroimhe": {
+      "elements": 2307,
+      "bytes": 472996,
+      "types": {
+        "node": 907,
+        "way": 1393,
+        "relation": 7
+      },
+      "tags": {
+        "highway": 1094,
+        "barrier": 665,
+        "natural": 407,
+        "amenity": 41,
+        "building:levels": 48,
+        "landuse": 48,
+        "leisure": 12
+      }
+    },
+    "airside": {
+      "elements": 898,
+      "bytes": 319629,
+      "types": {
+        "node": 200,
+        "way": 696,
+        "relation": 2
+      },
+      "tags": {
+        "highway": 589,
+        "barrier": 67,
+        "amenity": 54,
+        "natural": 55,
+        "building:levels": 77,
+        "leisure": 24,
+        "roof:shape": 60,
+        "building:material": 3,
+        "landuse": 35
+      }
+    },
+    "manor": {
+      "elements": 473,
+      "bytes": 176399,
+      "types": {
+        "node": 96,
+        "way": 377
+      },
+      "tags": {
+        "highway": 174,
+        "amenity": 31,
+        "barrier": 35,
+        "natural": 13,
+        "landuse": 13,
+        "leisure": 19,
+        "building:levels": 198,
+        "roof:shape": 77
+      }
+    },
+    "brackenstown": {
+      "elements": 1602,
+      "bytes": 407148,
+      "types": {
+        "node": 777,
+        "way": 824,
+        "relation": 1
+      },
+      "tags": {
+        "highway": 583,
+        "amenity": 73,
+        "barrier": 136,
+        "natural": 506,
+        "landuse": 39,
+        "leisure": 29,
+        "building:levels": 249,
+        "roof:shape": 103
+      }
+    },
+    "applewood": {
+      "elements": 973,
+      "bytes": 355442,
+      "types": {
+        "node": 178,
+        "way": 794,
+        "relation": 1
+      },
+      "tags": {
+        "barrier": 128,
+        "amenity": 50,
+        "highway": 354,
+        "natural": 86,
+        "leisure": 38,
+        "landuse": 56,
+        "building:levels": 271,
+        "roof:shape": 94
+      }
+    },
+    "centre": {
+      "elements": 1787,
+      "bytes": 501628,
+      "types": {
+        "node": 616,
+        "way": 1169,
+        "relation": 2
+      },
+      "tags": {
+        "barrier": 359,
+        "highway": 739,
+        "amenity": 114,
+        "natural": 315,
+        "leisure": 40,
+        "roof:shape": 139,
+        "landuse": 40,
+        "building:levels": 187,
+        "building:material": 17
+      }
+    },
+    "airport": {
+      "elements": 8696,
+      "bytes": 2777404,
+      "types": {
+        "node": 2891,
+        "way": 5789,
+        "relation": 16
+      },
+      "tags": {
+        "highway": 5336,
+        "barrier": 731,
+        "amenity": 518,
+        "natural": 886,
+        "leisure": 127,
+        "building:levels": 761,
+        "roof:shape": 571,
+        "landuse": 364,
+        "building:material": 73
+      }
+    }
+  }
+}
