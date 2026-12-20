@@ -1,0 +1,731 @@
+{
+  "maps": {
+    "town": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "ridge": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "rivervalley": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "boroimhe": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "airside": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "manor": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "brackenstown": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "applewood": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "centre": {
+      "sampleCount": 10201,
+      "validSamples": 0,
+      "coverage": 0.0
+    },
+    "airport": {
+      "sampleCount": 10201,
+      "validSamples": 5218,
+      "coverage": 0.5115184785805313
+    }
+  },
+  "catalog": [
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 424000,
+        "ymin": 560000,
+        "xmax": 710000,
+        "ymax": 832000,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between Jan. 2007 and Oct. 2017. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, survey"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 424000,
+        "ymin": 560000,
+        "xmax": 710000,
+        "ymax": 832000,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between Jan. 2007 and Oct. 2017. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, survey"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 12,
+          "name": "IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 512000,
+        "ymin": 694000,
+        "xmax": 604000,
+        "ymax": 768000,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between June and October 2018.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and a link to download the LiDA"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 12,
+          "name": "IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 512000,
+        "ymin": 694000,
+        "xmax": 604000,
+        "ymax": 768000,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between June and October 2018.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and a link to download the LiDA"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_NYU_Dublin_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 4,
+          "name": "IE_GSI_LiDAR_Coverage_NYU_Dublin_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 713999.9974,
+        "ymin": 732000.004699999,
+        "xmax": 717999.9974,
+        "ymax": 736000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected on 25th March 2015.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Dublin for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, surveyor, RMS erro"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_NYU_Dublin_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 4,
+          "name": "IE_GSI_LiDAR_Coverage_NYU_Dublin_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 713999.9974,
+        "ymin": 732000.004699999,
+        "xmax": 717999.9974,
+        "ymax": 736000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected on 25th March 2015.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Dublin for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, county, data provider, owner, licence, published date, capture date, surveyor, RMS erro"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_Cork_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 2,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_Cork_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 561999.9974,
+        "ymin": 560000.004699999,
+        "xmax": 589999.9974,
+        "ymax": 574000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in 2007.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Cork for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and a link to do"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_Cork_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 2,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_Cork_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 561999.9974,
+        "ymin": 560000.004699999,
+        "xmax": 589999.9974,
+        "ymax": 574000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in 2007.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Cork for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and a link to do"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 439999.9974,
+        "ymin": 526000.004699999,
+        "xmax": 731999.9974,
+        "ymax": 844000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between Oct.2006 and Jan. 2007. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RM"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 439999.9974,
+        "ymin": 526000.004699999,
+        "xmax": 731999.9974,
+        "ymax": 844000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between Oct.2006 and Jan. 2007. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RM"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 433999.9974,
+        "ymin": 562000.004699999,
+        "xmax": 735999.9974,
+        "ymax": 954000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in 2011.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 433999.9974,
+        "ymin": 562000.004699999,
+        "xmax": 735999.9974,
+        "ymax": 954000.0047,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in 2011.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, resolution and"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_TII_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_TII_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 474000.2897,
+        "ymin": 540000.0756,
+        "xmax": 730000.2897,
+        "ymax": 924000.0756,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.001,
+          "mTolerance": 0.001,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between May 2010 and May 2011.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, res"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_TII_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_TII_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 474000.2897,
+        "ymin": 540000.0756,
+        "xmax": 730000.2897,
+        "ymax": 924000.0756,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.001,
+          "mTolerance": 0.001,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected between May 2010 and May 2011.</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 11 0;\"><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on: the location, data provider, owner, licence, published date, capture date, surveyor, RMS error, res"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_WH_CoCo_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_WH_CoCo_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 625999.9974,
+        "ymin": 748000.004699999,
+        "xmax": 631999.9974,
+        "ymax": 752000.004699999,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in November</SPAN><SPAN> </SPAN><SPAN>2020.</SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Westmeath for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on:</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Location - County the d"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_WH_CoCo_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "IE_GSI_LiDAR_Coverage_WH_CoCo_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 625999.9974,
+        "ymin": 748000.004699999,
+        "xmax": 631999.9974,
+        "ymax": 752000.004699999,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.0002,
+          "mTolerance": 0.0002,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 450346452.3434792,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>LiDAR (Light Detection and Ranging) is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From satellite, aeroplane or helicopter, a LiDAR system sends a light pulse to the ground. This pulse hits the ground and returns back to a sensor on the system. The time is recorded to measure how long it takes for this light to return. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Knowing this time measurement scientists are able to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>LiDAR data are collected as points (X,Y,Z (x &amp; y coordinates) and z (height)). The data is then converted into gridded (GeoTIFF) data to create a Digital Terrain Model and Digital Surface Model of the earth. This LiDAR data was collected in November</SPAN><SPAN> </SPAN><SPAN>2020.</SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Westmeath for which you can download LiDAR data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>The LiDAR coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on:</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Location - County the d"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_Photogrammetry_Coverage_GSI_IE26_ITM/FeatureServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_Photogrammetry_Coverage_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon"
+        }
+      ],
+      "extent": {
+        "xmin": 429999.9974,
+        "ymin": 596000.004699999,
+        "xmax": 727999.6164,
+        "ymax": 768000.004699999,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.001,
+          "mTolerance": 0.001,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 10000,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Photogrammetry is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From drone, aeroplane or helicopter, photographs are taken. Multiple overlapping photographs of the ground are taken. Precise measurements from the photographs can be taken to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>This data was collected using a drone carrying a digital camera in </SPAN><SPAN>2019, </SPAN><SPAN>2020</SPAN><SPAN> and 2021</SPAN><SPAN>.</SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>A software package was used extract points (X,Y,Z  (x &amp; y coordinates) and z (height)) from the photographs. The data is then converted into gridded (GeoTIFF) data to create a Digital Surface Model of the earth.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download photogrammetry data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>The photogrammetry coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on:</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>County</SPAN><SPAN> - County the data is located in.</SPAN></P><P STYLE=\"margin:"
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_Photogrammetry_Coverage_GSI_IE26_ITM/MapServer",
+      "layers": [
+        {
+          "id": 3,
+          "name": "IE_GSI_Photogrammetry_Coverage_IE26_ITM",
+          "parentLayerId": -1,
+          "defaultVisibility": true,
+          "subLayerIds": null,
+          "minScale": 0,
+          "maxScale": 0,
+          "type": "Feature Layer",
+          "geometryType": "esriGeometryPolygon",
+          "supportsDynamicLegends": true
+        }
+      ],
+      "extent": {
+        "xmin": 429999.9974,
+        "ymin": 596000.004699999,
+        "xmax": 727999.6164,
+        "ymax": 768000.004699999,
+        "spatialReference": {
+          "wkid": 2157,
+          "latestWkid": 2157,
+          "xyTolerance": 0.001,
+          "zTolerance": 0.001,
+          "mTolerance": 0.001,
+          "falseX": -5022200,
+          "falseY": -15179500,
+          "xyUnits": 10000,
+          "falseZ": -100000,
+          "zUnits": 10000,
+          "falseM": -100000,
+          "mUnits": 10000
+        }
+      },
+      "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>Photogrammetry is a remote sensing technology, i.e. the technology is not in direct contact with what is being measured. From drone, aeroplane or helicopter, photographs are taken. Multiple overlapping photographs of the ground are taken. Precise measurements from the photographs can be taken to create topography maps.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>This data was collected using a drone carrying a digital camera in </SPAN><SPAN>2019, </SPAN><SPAN>2020</SPAN><SPAN> and 2021</SPAN><SPAN>.</SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>A software package was used extract points (X,Y,Z  (x &amp; y coordinates) and z (height)) from the photographs. The data is then converted into gridded (GeoTIFF) data to create a Digital Surface Model of the earth.</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This data shows the areas in Ireland for which you can download photogrammetry data and contains links to download the data. </SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>This is a vector dataset. Vector data portray the world using points, lines, and polygons (areas).</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN><SPAN>The photogrammetry coverage is shown as polygons. Each polygon is 2000m by 2000m in size and holds information on:</SPAN></SPAN></P><P STYLE=\"margin:0 0 14 0;\"><SPAN>County</SPAN><SPAN> - County the data is located in.</SPAN></P><P STYLE=\"margin:"
+    }
+  ]
+}
