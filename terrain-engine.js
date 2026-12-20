@@ -11,6 +11,6 @@ export async function loadTerrain(area){
  const origin=elevation(area.lat,area.lon)?.metres??0;
  const scale=111320*Math.cos(area.lat*Math.PI/180);
  function height(x,z){return (elevation(area.lat-z/111320,area.lon+x/scale)?.metres??origin)-origin}
- function mesh(T,material,segments=160){const w=area.span*3.2*scale,d=area.span*2*111320,g=new T.PlaneGeometry(w,d,segments,segments);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,height(p.getX(i),p.getZ(i)));p.needsUpdate=true;g.computeVertexNormals();const m=new T.Mesh(g,material);m.receiveShadow=true;return m}
+ function mesh(T,material,segments=160,heightFn=height){const w=area.span*3.2*scale,d=area.span*2*111320,g=new T.PlaneGeometry(w,d,segments,segments);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,heightFn(p.getX(i),p.getZ(i)));p.needsUpdate=true;g.computeVertexNormals();const m=new T.Mesh(g,material);m.receiveShadow=true;return m}
  return {height,elevation,origin,mesh,tiles:tiles.length,bounds};
 }
