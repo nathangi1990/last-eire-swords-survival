@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "source": "GSI / OPW NASC",
+  "license": "CC BY 4.0",
+  "encoding": "gzip little-endian signed int16; metres = value / 100; -32768 missing",
+  "crs": "EPSG:4326",
+  "tiles": [
+    {
+      "id": "OPW_3175",
+      "bounds": [
+        -6.315157749639328,
+        53.415791084232296,
+        -6.284347749639328,
+        53.4341870842323
+      ],
+      "transform": [
+        -6.315157749639328,
+        3e-05,
+        0.0,
+        53.4341870842323,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1022,
+      "groundCoverage": 0.1349159770349297,
+      "surfaceCoverage": 0.1349159770349297,
+      "minMetres": 66.99449157714844,
+      "maxMetres": 82.5982437133789,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3175.zip",
+      "ground": {
+        "file": "OPW_3175-ground.bin.gz",
+        "bytes": 159128,
+        "sha256": "13b883ebb3a7bf2dadad79db9e0641518f6c8e5ea6ff136cd97988003d7c4eff"
+      },
+      "aboveGround": {
+        "file": "OPW_3175-aboveGround.bin.gz",
+        "bytes": 79968,
+        "sha256": "07c4ad716c1b06926a5cc2b0a2bd707e6e9bb947e664c6b94d2665ebb40b0cd6"
+      }
+    },
+    {
+      "id": "OPW_3176",
+      "bounds": [
+        -6.315867657376545,
+        53.39782525045071,
+        -6.285087657376545,
+        53.41622125045071
+      ],
+      "transform": [
+        -6.315867657376545,
+        3e-05,
+        0.0,
+        53.41622125045071,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1026,
+      "height": 1022,
+      "groundCoverage": 0.9374816416993779,
+      "surfaceCoverage": 0.9374806880214234,
+      "minMetres": 62.87372970581055,
+      "maxMetres": 89.32840728759766,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3176.zip",
+      "ground": {
+        "file": "OPW_3176-ground.bin.gz",
+        "bytes": 1032723,
+        "sha256": "9f9b855d7cfcaa47c3360f7395cf7c6c277fd2fc7a6920b78d79c0594fa7ba35"
+      },
+      "aboveGround": {
+        "file": "OPW_3176-aboveGround.bin.gz",
+        "bytes": 755180,
+        "sha256": "48118a60053cd2b572e2d699f0f4920a5cdd3db3e180cd1f91f49fec77e51b6d"
+      }
+    },
+    {
+      "id": "OPW_3202",
+      "bounds": [
+        -6.2850859346518835,
+        53.41536267637372,
+        -6.254275934651884,
+        53.43375867637372
+      ],
+      "transform": [
+        -6.2850859346518835,
+        3e-05,
+        0.0,
+        53.43375867637372,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1022,
+      "groundCoverage": 0.5255889420099581,
+      "surfaceCoverage": 0.5255889420099581,
+      "minMetres": 58.679534912109375,
+      "maxMetres": 73.9774169921875,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3202.zip",
+      "ground": {
+        "file": "OPW_3202-ground.bin.gz",
+        "bytes": 510200,
+        "sha256": "39c7f3b957b9de4dc0eccef080891a54fc5b3078046bcc1f837ba1cd9d775f32"
+      },
+      "aboveGround": {
+        "file": "OPW_3202-aboveGround.bin.gz",
+        "bytes": 218805,
+        "sha256": "900a6e2e3575bf2f18e49fa6ae031926910fe4351840f2ed18faf595db54ad9d"
+      }
+    },
+    {
+      "id": "OPW_3203",
+      "bounds": [
+        -6.285808498142528,
+        53.397397121488055,
+        -6.254998498142529,
+        53.41579312148806
+      ],
+      "transform": [
+        -6.285808498142528,
+        3e-05,
+        0.0,
+        53.41579312148806,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1022,
+      "groundCoverage": 0.9535639494890406,
+      "surfaceCoverage": 0.9535639494890406,
+      "minMetres": 51.254886627197266,
+      "maxMetres": 78.64060974121094,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3203.zip",
+      "ground": {
+        "file": "OPW_3203-ground.bin.gz",
+        "bytes": 1111294,
+        "sha256": "8414f60a5373800498356ee9d877dea295af1b44499f68d78e9ce1b3e529ec0f"
+      },
+      "aboveGround": {
+        "file": "OPW_3203-aboveGround.bin.gz",
+        "bytes": 750268,
+        "sha256": "772907c0ab6a0cd81a2be1d13d8d2b8f179afde7263a67830f82713d96608a6c"
+      }
+    },
+    {
+      "id": "OPW_3229",
+      "bounds": [
+        -6.255014897284388,
+        53.41490869452427,
+        -6.224174897284388,
+        53.43332269452427
+      ],
+      "transform": [
+        -6.255014897284388,
+        3e-05,
+        0.0,
+        53.43332269452427,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1028,
+      "height": 1023,
+      "groundCoverage": 0.5674439258912712,
+      "surfaceCoverage": 0.5674439258912712,
+      "minMetres": 48.81196594238281,
+      "maxMetres": 67.65007781982422,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3229.zip",
+      "ground": {
+        "file": "OPW_3229-ground.bin.gz",
+        "bytes": 566576,
+        "sha256": "4b3f6f48b643f6c14f3205f82b8de29a5322c506b107e6a612128fff658bd4d4"
+      },
+      "aboveGround": {
+        "file": "OPW_3229-aboveGround.bin.gz",
+        "bytes": 332038,
+        "sha256": "42d71bfbbac810b89919b5e9bff12cb836548bbb5b6cbe607a7b082e3a5873da"
+      }
+    },
+    {
+      "id": "OPW_3230",
+      "bounds": [
+        -6.255750115405556,
+        53.396943423459504,
+        -6.224940115405556,
+        53.415357423459504
+      ],
+      "transform": [
+        -6.255750115405556,
+        3e-05,
+        0.0,
+        53.415357423459504,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1023,
+      "groundCoverage": 0.9526242098720661,
+      "surfaceCoverage": 0.9526242098720661,
+      "minMetres": 39.36368942260742,
+      "maxMetres": 63.17061233520508,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3230.zip",
+      "ground": {
+        "file": "OPW_3230-ground.bin.gz",
+        "bytes": 1063034,
+        "sha256": "70891d880aff18d99bf7829046d52206b4ad4813dfbace62aa819ce156725ce7"
+      },
+      "aboveGround": {
+        "file": "OPW_3230-aboveGround.bin.gz",
+        "bytes": 848374,
+        "sha256": "e1512dd210caef3f84166dac6c77466884b83208a1c4de72e31814515b761a9f"
+      }
+    },
+    {
+      "id": "OPW_3251",
+      "bounds": [
+        -6.224944651136037,
+        53.4144651391283,
+        -6.194134651136038,
+        53.4328791391283
+      ],
+      "transform": [
+        -6.224944651136037,
+        3e-05,
+        0.0,
+        53.4328791391283,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1023,
+      "groundCoverage": 0.5684457097278657,
+      "surfaceCoverage": 0.5684152515512254,
+      "minMetres": 30.351465225219727,
+      "maxMetres": 54.886016845703125,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3251.zip",
+      "ground": {
+        "file": "OPW_3251-ground.bin.gz",
+        "bytes": 650670,
+        "sha256": "4d7aaafd55fa084a390110b9979e3b1c23661dc6b34f1ad2dd99aaa55b93e2a2"
+      },
+      "aboveGround": {
+        "file": "OPW_3251-aboveGround.bin.gz",
+        "bytes": 322138,
+        "sha256": "ad5a4683cbb2417a8ab706e7e121315b9d3f4a50270e9b04ab1bda23032856e2"
+      }
+    },
+    {
+      "id": "OPW_3252",
+      "bounds": [
+        -6.22569252274523,
+        53.3965001568088,
+        -6.19488252274523,
+        53.4149141568088
+      ],
+      "transform": [
+        -6.22569252274523,
+        3e-05,
+        0.0,
+        53.4149141568088,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1027,
+      "height": 1023,
+      "groundCoverage": 0.9525918480593858,
+      "surfaceCoverage": 0.9525918480593858,
+      "minMetres": 28.645402908325195,
+      "maxMetres": 64.32792663574219,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3252.zip",
+      "ground": {
+        "file": "OPW_3252-ground.bin.gz",
+        "bytes": 1057462,
+        "sha256": "d389209c420df48ac9fa41b8c10e505e307a20ca752a7a83eed9e8fac09cc964"
+      },
+      "aboveGround": {
+        "file": "OPW_3252-aboveGround.bin.gz",
+        "bytes": 765284,
+        "sha256": "67a70a45029d9bfe26ab7b7fc97afaa8608fa0b5e7b5ebe43ddecb29d47ab844"
+      }
+    },
+    {
+      "id": "OPW_3276",
+      "bounds": [
+        -6.194875209803776,
+        53.41399601063786,
+        -6.164035209803775,
+        53.43242801063786
+      ],
+      "transform": [
+        -6.194875209803776,
+        3e-05,
+        0.0,
+        53.43242801063786,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1028,
+      "height": 1024,
+      "groundCoverage": 0.5678539944066148,
+      "surfaceCoverage": 0.5678140959387159,
+      "minMetres": 4.317372798919678,
+      "maxMetres": 47.141963958740234,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3276.zip",
+      "ground": {
+        "file": "OPW_3276-ground.bin.gz",
+        "bytes": 689652,
+        "sha256": "d72782bd4ae5bcc61e6f7f2b0865bca075df58b3fb51c000632a9a57895af619"
+      },
+      "aboveGround": {
+        "file": "OPW_3276-aboveGround.bin.gz",
+        "bytes": 377064,
+        "sha256": "f29b9d83d2f557fafd216e4bec905befe3087960b91fa40bc0c44ab8b83738e7"
+      }
+    },
+    {
+      "id": "OPW_3277",
+      "bounds": [
+        -6.195635733738904,
+        53.39603132198738,
+        -6.164795733738903,
+        53.41446332198738
+      ],
+      "transform": [
+        -6.195635733738904,
+        3e-05,
+        0.0,
+        53.41446332198738,
+        0.0,
+        -1.8e-05
+      ],
+      "width": 1028,
+      "height": 1024,
+      "groundCoverage": 0.9507177924367705,
+      "surfaceCoverage": 0.9507177924367705,
+      "minMetres": 9.858872413635254,
+      "maxMetres": 39.201560974121094,
+      "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3277.zip",
+      "ground": {
+        "file": "OPW_3277-ground.bin.gz",
+        "bytes": 1157234,
+        "sha256": "2b7a92f4a51c6f219a2b51e599582b081a9327dc359937a0d3013acca35cb09a"
+      },
+      "aboveGround": {
+        "file": "OPW_3277-aboveGround.bin.gz",
+        "bytes": 843143,
+        "sha256": "4ffdd88e26386d26a4bc61c2e1c2f3657a6ced9c62418720ef2614e9740c69ca"
+      }
+    }
+  ]
+}
