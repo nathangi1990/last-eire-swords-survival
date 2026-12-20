@@ -1,0 +1,27 @@
+name: Fill Swords elevation gaps
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: swords-lidar
+  cancel-in-progress: false
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy
+      - run: /usr/bin/python3 scripts/build_fallback_terrain.py
+      - name: Publish fallback
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/geodata/terrain/copernicus-fallback.bin.gz assets/geodata/terrain/fallback-manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish Swords fallback elevation grid"
+          git pull --rebase origin main
+          git push origin HEAD:main
