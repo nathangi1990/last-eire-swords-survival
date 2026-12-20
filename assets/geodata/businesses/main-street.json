@@ -1,0 +1,1284 @@
+{
+  "version": 1,
+  "scope": "Swords town centre including Main Street and adjacent streets; not a complete current business census",
+  "sources": [
+    "OpenStreetMap contributors (ODbL 1.0)",
+    "OurSwords public listings"
+  ],
+  "records": [
+    {
+      "name": "The Old Borough",
+      "osm": {
+        "type": "way",
+        "id": 50216895
+      },
+      "buildingId": 50216895,
+      "street": "Main Street",
+      "number": "72-74",
+      "category": "pub",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": "gabled",
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "name_corroborated_by_directory",
+      "source": "https://www.openstreetmap.org/way/50216895",
+      "directory": {
+        "street": "Main Street",
+        "number": "72",
+        "source": "https://ourswords.ie/businesses/categories/food-drink/?_page=3&num=20&sort="
+      }
+    },
+    {
+      "name": "Swords Pavilions Shopping Centre",
+      "osm": {
+        "type": "way",
+        "id": 135223186
+      },
+      "buildingId": 135223186,
+      "street": "Malahide Road",
+      "number": null,
+      "category": "mall",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/135223186"
+    },
+    {
+      "name": "The Old Schoolhouse",
+      "osm": {
+        "type": "way",
+        "id": 228009652
+      },
+      "buildingId": 228009652,
+      "street": "Well Road",
+      "number": null,
+      "category": "pub",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228009652"
+    },
+    {
+      "name": "Members First Credit Union",
+      "osm": {
+        "type": "way",
+        "id": 228009658
+      },
+      "buildingId": 228009658,
+      "street": null,
+      "number": null,
+      "category": "bank",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": "flat",
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228009658"
+    },
+    {
+      "name": "Hennessy and Perozzi",
+      "osm": {
+        "type": "way",
+        "id": 228009668
+      },
+      "buildingId": 228009668,
+      "street": null,
+      "number": null,
+      "category": "lawyer",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228009668"
+    },
+    {
+      "name": "The Cock Tavern",
+      "osm": {
+        "type": "way",
+        "id": 228009671
+      },
+      "buildingId": 228009671,
+      "street": "Main Street",
+      "number": "31",
+      "category": "pub",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "name_corroborated_by_directory",
+      "source": "https://www.openstreetmap.org/way/228009671",
+      "directory": {
+        "street": "Main Street",
+        "number": "31",
+        "source": "https://ourswords.ie/businesses/categories/food-drink/?_page=3&num=20&sort="
+      }
+    },
+    {
+      "name": "Pomodorino",
+      "osm": {
+        "type": "way",
+        "id": 228011498
+      },
+      "buildingId": 228011498,
+      "street": null,
+      "number": null,
+      "category": "restaurant",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228011498"
+    },
+    {
+      "name": "The Forty Four",
+      "osm": {
+        "type": "way",
+        "id": 228011501
+      },
+      "buildingId": 228011501,
+      "street": null,
+      "number": null,
+      "category": "hotel",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": "gabled",
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "name_corroborated_by_directory",
+      "source": "https://www.openstreetmap.org/way/228011501",
+      "directory": {
+        "street": "Main Street",
+        "number": "44",
+        "source": "https://ourswords.ie/businesses/categories/food-drink/?_page=3&num=20&sort="
+      }
+    },
+    {
+      "name": "Mizzoni Pizza & Pasta Co",
+      "osm": {
+        "type": "way",
+        "id": 228011510
+      },
+      "buildingId": 228011510,
+      "street": "Main Street",
+      "number": null,
+      "category": "fast_food",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": "gabled",
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228011510"
+    },
+    {
+      "name": "Paul Reddy",
+      "osm": {
+        "type": "way",
+        "id": 228011544
+      },
+      "buildingId": 228011544,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "estate_agent",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228011544"
+    },
+    {
+      "name": "Swords Credit Union",
+      "osm": {
+        "type": "way",
+        "id": 228050461
+      },
+      "buildingId": 228050461,
+      "street": "North Street",
+      "number": null,
+      "category": "bank",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228050461"
+    },
+    {
+      "name": "The Estuary",
+      "osm": {
+        "type": "way",
+        "id": 228050462
+      },
+      "buildingId": 228050462,
+      "street": "North Street",
+      "number": null,
+      "category": "pub",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": "1",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228050462"
+    },
+    {
+      "name": "Carnegie Court Hotel",
+      "osm": {
+        "type": "way",
+        "id": 228050463
+      },
+      "buildingId": 228050463,
+      "street": null,
+      "number": null,
+      "category": "hotel",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228050463"
+    },
+    {
+      "name": "Des Kelly Interiors",
+      "osm": {
+        "type": "way",
+        "id": 228050466
+      },
+      "buildingId": 228050466,
+      "street": "North Street",
+      "number": null,
+      "category": "furniture",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228050466"
+    },
+    {
+      "name": "The Pound & The Attic",
+      "osm": {
+        "type": "way",
+        "id": 228050469
+      },
+      "buildingId": 228050469,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "pub",
+      "architecture": {
+        "wallColour": "yellow",
+        "wallMaterial": "plaster",
+        "roofShape": null,
+        "roofColour": "darkgrey",
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228050469"
+    },
+    {
+      "name": "Swords Physiotherapy",
+      "osm": {
+        "type": "way",
+        "id": 228290886
+      },
+      "buildingId": 228290886,
+      "street": "Chapel Lane",
+      "number": "16",
+      "category": "therapy",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/228290886"
+    },
+    {
+      "name": "Lidl",
+      "osm": {
+        "type": "way",
+        "id": 351614429
+      },
+      "buildingId": 351614429,
+      "street": "Rathbeale Road",
+      "number": null,
+      "category": "supermarket",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/351614429"
+    },
+    {
+      "name": "Applegreen",
+      "osm": {
+        "type": "way",
+        "id": 374001516
+      },
+      "buildingId": 374001516,
+      "street": "North Street",
+      "number": null,
+      "category": "convenience",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": "1",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/374001516"
+    },
+    {
+      "name": "Lidl",
+      "osm": {
+        "type": "way",
+        "id": 451593162
+      },
+      "buildingId": 451593162,
+      "street": "Dublin Road",
+      "number": null,
+      "category": "supermarket",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/451593162"
+    },
+    {
+      "name": "The Chalk Venue",
+      "osm": {
+        "type": "way",
+        "id": 516629072
+      },
+      "buildingId": 516629072,
+      "street": "Well Road",
+      "number": null,
+      "category": "bar",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/516629072"
+    },
+    {
+      "name": "Intreo Fingal",
+      "osm": {
+        "type": "way",
+        "id": 516692629
+      },
+      "buildingId": 516692629,
+      "street": null,
+      "number": null,
+      "category": "government",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/516692629"
+    },
+    {
+      "name": "Aldi",
+      "osm": {
+        "type": "way",
+        "id": 516697623
+      },
+      "buildingId": 516697623,
+      "street": "Seatown Road",
+      "number": null,
+      "category": "supermarket",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/516697623"
+    },
+    {
+      "name": "Umami",
+      "osm": {
+        "type": "way",
+        "id": 643375309
+      },
+      "buildingId": 643375309,
+      "street": "Main Street",
+      "number": null,
+      "category": "supermarket",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": "gabled",
+        "roofColour": null,
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/643375309"
+    },
+    {
+      "name": "Vincent's",
+      "osm": {
+        "type": "way",
+        "id": 1367862389
+      },
+      "buildingId": 1367862389,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "charity",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862389"
+    },
+    {
+      "name": "Mr XL",
+      "osm": {
+        "type": "way",
+        "id": 1367862391
+      },
+      "buildingId": 1367862391,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "clothes",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862391"
+    },
+    {
+      "name": "Castle Cleaners",
+      "osm": {
+        "type": "way",
+        "id": 1367862392
+      },
+      "buildingId": 1367862392,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "laundry",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862392"
+    },
+    {
+      "name": "EyesWise",
+      "osm": {
+        "type": "way",
+        "id": 1367862393
+      },
+      "buildingId": 1367862393,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "optician",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862393"
+    },
+    {
+      "name": "Fruit4U",
+      "osm": {
+        "type": "way",
+        "id": 1367862394
+      },
+      "buildingId": 1367862394,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "greengrocer",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862394"
+    },
+    {
+      "name": "PoloStores",
+      "osm": {
+        "type": "way",
+        "id": 1367862396
+      },
+      "buildingId": 1367862396,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "food",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367862396"
+    },
+    {
+      "name": "Swords Pharmacy",
+      "osm": {
+        "type": "way",
+        "id": 1367973569
+      },
+      "buildingId": 1367973569,
+      "street": "Bridge Street",
+      "number": null,
+      "category": "pharmacy",
+      "architecture": {
+        "wallColour": "red",
+        "wallMaterial": "brick",
+        "roofShape": "gabled",
+        "roofColour": "grey",
+        "levels": "2",
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1367973569"
+    },
+    {
+      "name": "Peter Marks",
+      "osm": {
+        "type": "way",
+        "id": 1370309950
+      },
+      "buildingId": 1370309950,
+      "street": null,
+      "number": null,
+      "category": "hairdresser",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309950"
+    },
+    {
+      "name": "Swords Fair",
+      "osm": {
+        "type": "way",
+        "id": 1370309951
+      },
+      "buildingId": 1370309951,
+      "street": null,
+      "number": null,
+      "category": "convenience",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309951"
+    },
+    {
+      "name": "Shannon's Solicitors",
+      "osm": {
+        "type": "way",
+        "id": 1370309952
+      },
+      "buildingId": 1370309952,
+      "street": null,
+      "number": null,
+      "category": "lawyer",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309952"
+    },
+    {
+      "name": "Swords Orthodontist",
+      "osm": {
+        "type": "way",
+        "id": 1370309956
+      },
+      "buildingId": 1370309956,
+      "street": null,
+      "number": null,
+      "category": "dentist",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309956"
+    },
+    {
+      "name": "The Star",
+      "osm": {
+        "type": "way",
+        "id": 1370309957
+      },
+      "buildingId": 1370309957,
+      "street": "Main Street",
+      "number": "8",
+      "category": "pub",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309957"
+    },
+    {
+      "name": "Ko San Thai Gastro Bar",
+      "osm": {
+        "type": "way",
+        "id": 1370309958
+      },
+      "buildingId": 1370309958,
+      "street": "Main Street",
+      "number": "17",
+      "category": "restaurant",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309958"
+    },
+    {
+      "name": "Bank of Ireland",
+      "osm": {
+        "type": "way",
+        "id": 1370309959
+      },
+      "buildingId": 1370309959,
+      "street": null,
+      "number": null,
+      "category": "bank",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370309959"
+    },
+    {
+      "name": "Oakberry Acai",
+      "osm": {
+        "type": "way",
+        "id": 1370352401
+      },
+      "buildingId": 1370352401,
+      "street": null,
+      "number": null,
+      "category": "beverages",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370352401"
+    },
+    {
+      "name": "Adult Education Service",
+      "osm": {
+        "type": "way",
+        "id": 1370622748
+      },
+      "buildingId": 1370622748,
+      "street": null,
+      "number": null,
+      "category": "educational_institution",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622748"
+    },
+    {
+      "name": "Hibernian Estates",
+      "osm": {
+        "type": "way",
+        "id": 1370622749
+      },
+      "buildingId": 1370622749,
+      "street": null,
+      "number": null,
+      "category": "financial",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622749"
+    },
+    {
+      "name": "Pet Republic",
+      "osm": {
+        "type": "way",
+        "id": 1370622750
+      },
+      "buildingId": 1370622750,
+      "street": "Foster Way",
+      "number": null,
+      "category": "pet",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622750"
+    },
+    {
+      "name": "ThermoGlaze",
+      "osm": {
+        "type": "way",
+        "id": 1370622752
+      },
+      "buildingId": 1370622752,
+      "street": null,
+      "number": null,
+      "category": "financial",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622752"
+    },
+    {
+      "name": "Vivian Mongey",
+      "osm": {
+        "type": "way",
+        "id": 1370622753
+      },
+      "buildingId": 1370622753,
+      "street": "Main Street",
+      "number": "43",
+      "category": "dentist",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622753"
+    },
+    {
+      "name": "Repairs",
+      "osm": {
+        "type": "way",
+        "id": 1370622754
+      },
+      "buildingId": 1370622754,
+      "street": "Main Street",
+      "number": null,
+      "category": "electronics",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622754"
+    },
+    {
+      "name": "Vape Escape",
+      "osm": {
+        "type": "way",
+        "id": 1370622755
+      },
+      "buildingId": 1370622755,
+      "street": "Main Street",
+      "number": "45",
+      "category": "e-cigarette",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622755"
+    },
+    {
+      "name": "HairMaster",
+      "osm": {
+        "type": "way",
+        "id": 1370622757
+      },
+      "buildingId": 1370622757,
+      "street": null,
+      "number": null,
+      "category": "hairdresser",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622757"
+    },
+    {
+      "name": "Ritchie's Bike Store",
+      "osm": {
+        "type": "way",
+        "id": 1370622758
+      },
+      "buildingId": 1370622758,
+      "street": null,
+      "number": null,
+      "category": "bicycle",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622758"
+    },
+    {
+      "name": "The Turkish Barber",
+      "osm": {
+        "type": "way",
+        "id": 1370622760
+      },
+      "buildingId": 1370622760,
+      "street": null,
+      "number": null,
+      "category": "hairdresser",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622760"
+    },
+    {
+      "name": "Paddypower",
+      "osm": {
+        "type": "way",
+        "id": 1370622762
+      },
+      "buildingId": 1370622762,
+      "street": null,
+      "number": null,
+      "category": "bookmaker",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622762"
+    },
+    {
+      "name": "Glam Beauty",
+      "osm": {
+        "type": "way",
+        "id": 1370622763
+      },
+      "buildingId": 1370622763,
+      "street": null,
+      "number": null,
+      "category": "beauty",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622763"
+    },
+    {
+      "name": "Ludicum Art",
+      "osm": {
+        "type": "way",
+        "id": 1370622764
+      },
+      "buildingId": 1370622764,
+      "street": null,
+      "number": null,
+      "category": "tattoo",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622764"
+    },
+    {
+      "name": "Crown Decorating Centre",
+      "osm": {
+        "type": "way",
+        "id": 1370622765
+      },
+      "buildingId": 1370622765,
+      "street": null,
+      "number": null,
+      "category": "hardware",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622765"
+    },
+    {
+      "name": "The Mall Barber",
+      "osm": {
+        "type": "way",
+        "id": 1370622767
+      },
+      "buildingId": 1370622767,
+      "street": null,
+      "number": null,
+      "category": "hairdresser",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1370622767"
+    },
+    {
+      "name": "Maria C Design",
+      "osm": {
+        "type": "way",
+        "id": 1371191246
+      },
+      "buildingId": 1371191246,
+      "street": null,
+      "number": null,
+      "category": "promotional_products",
+      "architecture": {
+        "wallColour": null,
+        "wallMaterial": null,
+        "roofShape": null,
+        "roofColour": null,
+        "levels": null,
+        "signColour": null,
+        "facadeReference": null
+      },
+      "status": "mapped_not_currently_verified",
+      "source": "https://www.openstreetmap.org/way/1371191246"
+    },
+    {
+      "name": "Coffee Sisters",
+      "street": "Main Street",
+      "number": "1",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/listing/coffee-sisters-main-street/",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "Green Straw",
+      "street": "Main Street",
+      "number": "32-36",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/listing/green-straw-breakfast-brunch-swords/",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "Dains Ireland",
+      "street": "Main Street",
+      "number": "38",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/listing/dains-ireland-swords/",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "Eddie Rocket's",
+      "street": "Main Street",
+      "number": null,
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/listing/eddie-rockets-swords/",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "The Arch Bar",
+      "street": "Main Street",
+      "number": "8",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/categories/food-drink/?_page=3&num=20&sort=",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "Apache Pizza",
+      "street": "Main Street",
+      "number": "59",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    },
+    {
+      "name": "Four Star Pizza",
+      "street": "Main Street",
+      "number": "3A",
+      "buildingId": null,
+      "source": "https://ourswords.ie/businesses/categories/food-drink/?_page=2&num=20&sort=",
+      "status": "directory_only_unmatched",
+      "architecture": null
+    }
+  ],
+  "conflicts": [
+    {
+      "number": "8",
+      "mapped": "The Star",
+      "directory": "The Arch Bar",
+      "status": "manual_review_required"
+    }
+  ]
+}
