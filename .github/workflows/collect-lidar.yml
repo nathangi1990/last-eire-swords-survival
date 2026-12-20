@@ -1,0 +1,37 @@
+name: Collect Swords LiDAR
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: swords-lidar
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free raster tools
+        run: sudo apt-get update && sudo apt-get install -y gdal-bin
+      - name: Discover coverage
+        run: python3 scripts/audit_geodata.py
+      - name: Download and inspect tiles
+        run: python3 scripts/collect_lidar.py
+      - name: Save inventory
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          test -f assets/geodata/coverage.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/geodata/coverage.json
+          if test -f assets/geodata/lidar-inventory.json; then git add assets/geodata/lidar-inventory.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Save LiDAR collection inventory"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swords-lidar-inventory
+          path: assets/geodata/*json
+          retention-days: 7
