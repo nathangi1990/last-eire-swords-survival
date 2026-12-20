@@ -1,0 +1,23 @@
+{
+  "50216895": {
+    "wall": 15263196,
+    "frame": 3158833,
+    "sign": "THE OLD BOROUGH",
+    "kind": "borough",
+    "source": "https://swordstidytowns.com/wp-content/uploads/2021/08/swords-heritage-trail-2.pdf"
+  },
+  "228009671": {
+    "wall": 15328729,
+    "frame": 3420977,
+    "sign": "THE COCK TAVERN",
+    "kind": "cock",
+    "source": "https://www.fingal.ie/sites/default/files/2022-09/SS%20Draft%20Public%20Realm%20%20Transport%20Strategy_FINAL_compressed.pdf"
+  },
+  "228011501": {
+    "wall": 5465947,
+    "frame": 2238501,
+    "sign": "FORTY FOUR",
+    "kind": "forty",
+    "source": "https://lisney.com/wp-content/uploads/2022/03/LisneyMorrisseys_Report_2022_Web.pdf"
+  }
+}
