@@ -4,13 +4,28 @@ root=pathlib.Path("assets/maps")
 root.mkdir(parents=True,exist_ok=True)
 b=",".join(map(str,(min(a-s for a,o,s in AREAS.values()),min(o-s*1.6 for a,o,s in AREAS.values()),max(a+s for a,o,s in AREAS.values()),max(o+s*1.6 for a,o,s in AREAS.values()))))
 q='[out:json][timeout:90];(way[natural=water]('+b+');way[landuse=reservoir]('+b+');way[waterway~"^(river|stream|canal|drain|ditch|riverbank)$"]('+b+');relation[natural=water]('+b+');relation[landuse=reservoir]('+b+');relation[waterway=riverbank]('+b+'););out geom;'
-for host in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"]:
-    try:
-        req=urllib.request.Request(host,data=urllib.parse.urlencode({"data":q}).encode(),headers={"User-Agent":"Last-Eire-map-builder/1.0"})
-        with urllib.request.urlopen(req,timeout=120) as res: data=json.load(res)
-        assert not data.get("remark") and isinstance(data.get("elements"),list) and data["elements"]
-        break
-    except Exception as exc: print(host,exc)
+# Try independent endpoints, using GET to avoid POST redirect issues.
+hosts=["https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"]
+for attempt in range(2):
+    for host in hosts:
+        try:
+            req=urllib.request.Request(host+"?"+urllib.parse.urlencode({"data":q}),headers={"User-Agent":"Last-Eire-map-builder/1.1 (+https://github.com/nathangi1990/last-eire-swords-survival)","Accept":"application/json"})
+            with urllib.request.urlopen(req,timeout=120) as res:
+                raw=res.read()
+                print("Response",res.status,res.headers.get("Content-Type"),len(raw),"bytes",flush=True)
+                try: data=json.loads(raw)
+                except ValueError: raise ValueError("Non-JSON response: "+repr(raw[:300]))
+            if data.get("remark") or not isinstance(data.get("elements"),list) or not data["elements"]:
+                raise ValueError("Incomplete snapshot: "+str(data.get("remark","empty elements")))
+            if not any("ward" in e.get("tags",{}).get("name","").lower() for e in data["elements"]):
+                raise ValueError("Ward River missing")
+            break
+        except Exception as exc:
+            print(host,repr(exc),flush=True)
+            time.sleep(15)
+    else:
+        continue
+    break
 else: raise SystemExit("No valid water snapshot; existing files preserved")
 def points(e):
     return e.get("geometry",[]) or [p for m in e.get("members",[]) for p in m.get("geometry",[])]
