@@ -1,0 +1,29 @@
+{
+  "source": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N53_00_W007_00_DEM/Copernicus_DSM_COG_10_N53_00_W007_00_DEM.tif",
+  "attribution": "Copernicus DEM GLO-30, European Union / ESA; modified by Last Eire",
+  "licenseReference": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+  "type": "DSM, not bare-earth DTM",
+  "crs": "EPSG:4326",
+  "encoding": "gzip little-endian signed int16; metres = value / 100",
+  "width": 325,
+  "height": 370,
+  "transform": [
+    -6.3,
+    0.0004,
+    0.0,
+    53.49,
+    0.0,
+    -0.00027
+  ],
+  "bounds": [
+    -6.3,
+    53.390100000000004,
+    -6.17,
+    53.49
+  ],
+  "file": "copernicus-fallback.bin.gz",
+  "sha256": "85977b002ec2874f035a87a6b7cf231cdf06c2486dafe92861f230849806c1fd",
+  "minMetres": 0.8653389811515808,
+  "maxMetres": 90.15311431884766,
+  "coverage": 1.0
+}
