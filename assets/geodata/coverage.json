@@ -1,0 +1,266 @@
+{
+  "bbox": [
+    -6.2868,
+    53.402,
+    -6.1797,
+    53.4837
+  ],
+  "crs": "EPSG:4326",
+  "sources": [
+    {
+      "source": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM/MapServer/0/query",
+      "license": "CC BY 4.0",
+      "status": "queried",
+      "features": []
+    },
+    {
+      "source": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_NYU_Dublin_IE26_ITM/MapServer/4/query",
+      "license": "CC BY 4.0",
+      "status": "queried",
+      "features": []
+    },
+    {
+      "source": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/MapServer/3/query",
+      "license": "CC BY 4.0",
+      "status": "queried",
+      "features": [
+        {
+          "attributes": {
+            "OBJECTID": 3419,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3277.zip",
+            "DATA_NAME": "OPW_3277",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 57295,
+            "EXT_LEFT": 720000,
+            "EXT_TOP": 742000,
+            "EXT_RIGHT": 722000,
+            "EXT_BOTTOM": 740000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3368,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3203.zip",
+            "DATA_NAME": "OPW_3203",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56512,
+            "EXT_LEFT": 714000,
+            "EXT_TOP": 742000,
+            "EXT_RIGHT": 716000,
+            "EXT_BOTTOM": 740000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3367,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3202.zip",
+            "DATA_NAME": "OPW_3202",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56511,
+            "EXT_LEFT": 714000,
+            "EXT_TOP": 744000,
+            "EXT_RIGHT": 716000,
+            "EXT_BOTTOM": 742000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3033,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3175.zip",
+            "DATA_NAME": "OPW_3175",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56250,
+            "EXT_LEFT": 712000,
+            "EXT_TOP": 744000,
+            "EXT_RIGHT": 714000,
+            "EXT_BOTTOM": 742000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3418,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3276.zip",
+            "DATA_NAME": "OPW_3276",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 57294,
+            "EXT_LEFT": 720000,
+            "EXT_TOP": 744000,
+            "EXT_RIGHT": 722000,
+            "EXT_BOTTOM": 742000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3294,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3176.zip",
+            "DATA_NAME": "OPW_3176",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56251,
+            "EXT_LEFT": 712000,
+            "EXT_TOP": 742000,
+            "EXT_RIGHT": 714000,
+            "EXT_BOTTOM": 740000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3125,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3252.zip",
+            "DATA_NAME": "OPW_3252",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 57034,
+            "EXT_LEFT": 718000,
+            "EXT_TOP": 742000,
+            "EXT_RIGHT": 720000,
+            "EXT_BOTTOM": 740000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3259,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3230.zip",
+            "DATA_NAME": "OPW_3230",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56773,
+            "EXT_LEFT": 716000,
+            "EXT_TOP": 742000,
+            "EXT_RIGHT": 718000,
+            "EXT_BOTTOM": 740000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3258,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3229.zip",
+            "DATA_NAME": "OPW_3229",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 56772,
+            "EXT_LEFT": 716000,
+            "EXT_TOP": 744000,
+            "EXT_RIGHT": 718000,
+            "EXT_BOTTOM": 742000
+          }
+        },
+        {
+          "attributes": {
+            "OBJECTID": 3124,
+            "DATA_URL": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3251.zip",
+            "DATA_NAME": "OPW_3251",
+            "LICENCE": "Please use this specific attribution statement: Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+            "RESOLUTION": 2.0,
+            "DATECAPTUR": "2011",
+            "LOCATION": "County Dublin",
+            "OWNER": "The Office of Public Works",
+            "DATAORIGIN": "OPW",
+            "SURVEYOR": "Fugro",
+            "RMS_ERROR": "Within +/-200mm",
+            "ID": 57033,
+            "EXT_LEFT": 718000,
+            "EXT_TOP": 744000,
+            "EXT_RIGHT": 720000,
+            "EXT_BOTTOM": 742000
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenStreetMap",
+      "source": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "status": "not queried"
+    },
+    {
+      "name": "Mapillary",
+      "source": "https://www.mapillary.com/app/",
+      "license": "CC BY-SA; API access required",
+      "status": "not queried"
+    },
+    {
+      "name": "KartaView",
+      "source": "https://kartaview.org/",
+      "license": "verify before reuse",
+      "status": "not queried"
+    },
+    {
+      "name": "Panoramax",
+      "source": "https://panoramax.xyz/",
+      "license": "verify instance and image license",
+      "status": "not queried"
+    },
+    {
+      "name": "Tailte Eireann",
+      "source": "https://tailte.ie/services/mapgenie/",
+      "license": "permission required",
+      "status": "not queried"
+    },
+    {
+      "name": "Copernicus",
+      "source": "https://dataspace.copernicus.eu/",
+      "license": "verify product terms",
+      "status": "not queried"
+    }
+  ]
+}

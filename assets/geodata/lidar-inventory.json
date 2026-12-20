@@ -1,0 +1,795 @@
+{
+  "tiles": [
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3175.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3175_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            711999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3175_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            711999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 872181,
+      "sha256": "eb2c2b0b1e78d913c545bb4d21f34092e6bcec3ac954639611663091e358caf3",
+      "members": [
+        {
+          "name": "OPW_3175_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        },
+        {
+          "name": "OPW_3175_DTM.tif",
+          "bytes": 4003510
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3176.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3176_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            711999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3176_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            711999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 5655512,
+      "sha256": "153c93ae52d3eddf45c7861af9e3f379cfd6a2921d45b7f304127a8580e3061a",
+      "members": [
+        {
+          "name": "OPW_3176_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3176_DTM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3202.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3202_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            713999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3202_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            713999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 3152753,
+      "sha256": "f0fb71b6900a85af4f03fcd13e099682aa0402cf8540869cb9256a4977987e72",
+      "members": [
+        {
+          "name": "OPW_3202_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        },
+        {
+          "name": "OPW_3202_DTM.tif",
+          "bytes": 4003510
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3203.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3203_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            713999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3203_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            713999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 5842153,
+      "sha256": "2b4bc91c7c2bf3df857baec664b0af9296b8152766e7313e5e67d9f45bc39e59",
+      "members": [
+        {
+          "name": "OPW_3203_DTM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3203_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3229.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3229_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            715999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3229_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            715999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 3469821,
+      "sha256": "c651e8af82c1d6981a0dab238013acfba988f078fc5586edb0e657b9304f4b7a",
+      "members": [
+        {
+          "name": "OPW_3229_DTM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3229_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3230.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3230_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            715999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3230_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            715999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 5989215,
+      "sha256": "af27dfeacca02c8fc84f1d6541de730a09b67bb238d52e140173159a0411b9b4",
+      "members": [
+        {
+          "name": "OPW_3230_DTM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3230_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3251.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3251_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            717999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3251_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            717999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 3628512,
+      "sha256": "5adc3227c44b723ad7046ac225360d942cc4d2c4e7be7d9a6671e8cbdb56fe48",
+      "members": [
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        },
+        {
+          "name": "OPW_3251_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3251_DTM.tif",
+          "bytes": 4003510
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3252.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3252_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            717999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3252_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            717999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 5985740,
+      "sha256": "2b7b4bc41678a6adac3dd1c4bae5cd9a533aa9e74c256aa323626271f1522787",
+      "members": [
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        },
+        {
+          "name": "OPW_3252_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3252_DTM.tif",
+          "bytes": 4003510
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3276.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3276_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            719999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3276_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            719999.9973909677,
+            2.0,
+            0.0,
+            744000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 3729413,
+      "sha256": "525a80e40e717ff36ce83948a7b1bcec155b5ed3b919e282cd79e9ab72252ca8",
+      "members": [
+        {
+          "name": "OPW_3276_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "OPW_3276_DTM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        }
+      ]
+    },
+    {
+      "url": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_3277.zip",
+      "status": "inspected",
+      "license": "CC BY 4.0",
+      "rasters": [
+        {
+          "name": "OPW_3277_DSM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            719999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        },
+        {
+          "name": "OPW_3277_DTM.tif",
+          "size": [
+            1000,
+            1000
+          ],
+          "crs": {
+            "wkt": "PROJCRS[\"_MI_0\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"Transverse Mercator\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",53.5,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-8,\n            ANGLEUNIT[\"degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.99982,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",600000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",750000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"easting\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"northing\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+            "dataAxisToSRSAxisMapping": [
+              1,
+              2
+            ]
+          },
+          "geoTransform": [
+            719999.9973909677,
+            2.0,
+            0.0,
+            742000.0047224483,
+            0.0,
+            -2.0
+          ],
+          "bands": [
+            {
+              "type": "Float32",
+              "noDataValue": -9999.0
+            }
+          ]
+        }
+      ],
+      "bytes": 6366031,
+      "sha256": "507d87d49fb67aa1a727137223b0bc63fb9cff8b8d2b41034a24b0064523877a",
+      "members": [
+        {
+          "name": "OPW_3277_DSM.tif",
+          "bytes": 4003510
+        },
+        {
+          "name": "Copyright_and_Licence.txt",
+          "bytes": 276
+        },
+        {
+          "name": "OPW_3277_DTM.tif",
+          "bytes": 4003510
+        }
+      ]
+    }
+  ],
+  "discovered": 10
+}
