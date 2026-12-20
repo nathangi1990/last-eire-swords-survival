@@ -4,46 +4,39 @@ root=pathlib.Path("assets/geodata/details")
 root.mkdir(parents=True,exist_ok=True)
 b=",".join(map(str,(min(a-s for a,o,s in AREAS.values()),min(o-s*1.6 for a,o,s in AREAS.values()),max(a+s for a,o,s in AREAS.values()),max(o+s*1.6 for a,o,s in AREAS.values()))))
 filters=['nwr[natural~"^(tree|tree_row|wood|scrub|grassland)$"]','way[barrier~"^(fence|hedge|wall)$"]','node[barrier~"^(gate|bollard|lift_gate)$"]','nwr[leisure~"^(park|garden|playground|pitch)$"]','nwr[landuse~"^(grass|forest|recreation_ground|allotments|cemetery)$"]','nwr[amenity~"^(parking|bench|waste_basket|bicycle_parking|shelter)$"]','node[highway~"^(street_lamp|bus_stop|crossing)$"]','way[highway~"^(footway|path|cycleway|steps|service)$"]','way[building]["roof:shape"]','way[building]["building:levels"]','way[building]["building:material"]']
-# Try independent public endpoints, then subdivide failed requests.
-hosts=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"]
+# Offline regional extract; retain complete way and relation geometry.
+import osmium
+import re
+import sys
+source="https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+rules=[("natural","tree|tree_row|wood|scrub|grassland"),("barrier","fence|hedge|wall|gate|bollard|lift_gate"),("leisure","park|garden|playground|pitch"),("landuse","grass|forest|recreation_ground|allotments|cemetery"),("amenity","parking|bench|waste_basket|bicycle_parking|shelter"),("highway","street_lamp|bus_stop|crossing|footway|path|cycleway|steps|service")]
+def wanted(tags):
+    return any(re.fullmatch(v,tags.get(k,"")) for k,v in rules) or ("building" in tags and any(k in tags for k in ("roof:shape","building:levels","building:material")))
 merged={}
-timestamps=[]
-def collect(batch,bounds,depth=0):
-    bbox=",".join(map(str,bounds))
-    q='[out:json][timeout:60];('+''.join(f+'('+bbox+');' for f in batch)+');out geom;'
-    print("Collecting",batch,bbox,flush=True)
-    for host in hosts:
-        for method in ("POST","GET"):
-            try:
-                encoded=urllib.parse.urlencode({"data":q})
-                req=urllib.request.Request(host if method=="POST" else host+"?"+encoded,data=encoded.encode() if method=="POST" else None,headers={"User-Agent":"Last-Eire-map-builder/1.4 (+https://github.com/nathangi1990/last-eire-swords-survival)","Accept":"application/json"})
-                with urllib.request.urlopen(req,timeout=75) as res: raw=res.read(80*1024*1024+1)
-                if len(raw)>80*1024*1024: raise ValueError("response too large")
-                try: part=json.loads(raw)
-                except ValueError: raise ValueError("Non-JSON response: "+raw[:400].decode("utf-8","replace"))
-                if part.get("remark") or not isinstance(part.get("elements"),list): raise ValueError("incomplete response: "+str(part.get("remark")))
-                for e in part["elements"]: merged[(e["type"],e["id"])]=e
-                timestamps.append(part.get("osm3s",{}))
-                print("Received",len(part["elements"]),host,flush=True)
-                time.sleep(5)
-                return
-            except urllib.error.HTTPError as exc:
-                print(host,method,exc.code,exc.read(1500).decode("utf-8","replace"),flush=True)
-                time.sleep(20)
-                if exc.code in (429,503,504): break
-            except Exception as exc:
-                print(host,method,repr(exc),flush=True)
-                time.sleep(10)
-                if isinstance(exc,urllib.error.URLError): break
-    if depth>=1: raise SystemExit("All endpoints failed; no snapshot published")
-    south,west,north,east=bounds
-    mid=(south+north)/2
-    collect(batch,(south,west,mid,east),depth+1)
-    collect(batch,(mid,west,north,east),depth+1)
-for i in range(0,len(filters),3):
-    collect(filters[i:i+3],tuple(map(float,b.split(","))))
-if not merged: raise SystemExit("Empty snapshot")
-data={"elements":list(merged.values()),"osm3s":{"batches":timestamps}}
+ways={}
+relations=[]
+class Collector(osmium.SimpleHandler):
+    def node(self,n):
+        t=dict(n.tags)
+        if wanted(t) and n.location.valid():
+            merged[("node",n.id)]={"type":"node","id":n.id,"lat":n.location.lat,"lon":n.location.lon,"tags":t}
+    def way(self,w):
+        t=dict(w.tags)
+        geom=[{"lat":n.lat,"lon":n.lon} for n in w.nodes if n.location.valid()]
+        if len(geom)!=len(w.nodes): return
+        ways[w.id]=geom
+        if wanted(t):
+            merged[("way",w.id)]={"type":"way","id":w.id,"tags":t,"geometry":geom}
+    def relation(self,r):
+        t=dict(r.tags)
+        if wanted(t):
+            relations.append((r.id,t,[(m.type,m.ref,m.role) for m in r.members]))
+Collector().apply_file(sys.argv[1],locations=True)
+for rid,t,members in relations:
+    geom=[{"type":"way","ref":ref,"role":role,"geometry":ways[ref]} for typ,ref,role in members if typ=="w" and ref in ways]
+    if geom: merged[("relation",rid)]={"type":"relation","id":rid,"tags":t,"members":geom}
+if not merged: raise SystemExit("Empty regional snapshot")
+data={"elements":list(merged.values()),"osm3s":{"source":source}}
 def points(e):
     if e["type"]=="node": return [e]
     return e.get("geometry",[]) or [p for m in e.get("members",[]) for p in m.get("geometry",[]) if p]
