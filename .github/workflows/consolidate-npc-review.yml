@@ -1,0 +1,65 @@
+name: Consolidate NPC review centre
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: [.github/workflows/consolidate-npc-review.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53179847518
+          name: npc-lod-review
+          path: staging/base
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53179842637
+          name: heavy-survivor-lod-review
+          path: staging/heavy
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53179868068
+          name: animated-npc-lod-review
+          path: staging/animated
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53178445552
+          name: biohazard-rig-review
+          path: assets/npcs/rigged-review
+      - run: |
+          python - <<'PY'
+          import json,pathlib,shutil,hashlib
+          dest=pathlib.Path('assets/npcs/lod-review');dest.mkdir(parents=True,exist_ok=True)
+          rows=[]
+          for folder in pathlib.Path('staging').iterdir():
+              for r in json.loads((folder/'manifest.json').read_text()):
+                  p=folder/pathlib.Path(r['path']).name
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
+                  assert not r['production_approved']
+                  shutil.copy2(p,dest/p.name)
+                  rows.append(r)
+          assert len(rows)==27 and len({r['path'] for r in rows})==27
+          (dest/'manifest.json').write_text(json.dumps(rows,indent=2))
+          PY
+      - run: |
+          mkdir -p review-centre/assets review-centre/src review-centre/previews
+          cp -r assets/npcs review-centre/assets/
+          rm -rf review-centre/assets/npcs/packs
+          cp -r src/characters review-centre/src/
+          cp -r previews/characters review-centre/previews/
+          cp THIRD_PARTY_NOTICES.md review-centre/
+          printf '%s\n' 'Run python -m http.server 8000 from this folder.' 'Open http://localhost:8000/previews/characters/npc-inspector.html' 'Review only; no gameplay approval.' > review-centre/TESTING.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-npc-review-centre
+          path: review-centre/
