@@ -65,7 +65,7 @@ jobs:
           mkdir -p review-centre/assets review-centre/src review-centre/previews
           cp -r assets/npcs review-centre/assets/
           rm -rf review-centre/assets/npcs/packs
-          cp -r src/characters review-centre/src/
+          cp -r src/characters src/rendering review-centre/src/
           cp -r previews/characters review-centre/previews/
           cp THIRD_PARTY_NOTICES.md review-centre/
           printf '%s\n' 'Run python -m http.server 8000 from this folder.' 'Open http://localhost:8000/previews/characters/npc-inspector.html' 'Review only; no gameplay approval.' > review-centre/TESTING.txt
