@@ -31,6 +31,7 @@ jobs:
       - run: python scripts/retarget_rotations.py
       - run: python scripts/audit_retarget_skeletons.py > retarget-skeletons.json
       - run: python scripts/audit_archive_members.py > archive-member-audit.json
+      - run: python -c "import json; d=json.load(open('archive-member-audit.json')); print({k:v for k,v in d.items() if k!='members'})"
       - run: python scripts/audit_archive_licenses.py > archive-license-evidence.json
       - name: Summarize evidence and skeleton mappings
         run: |
