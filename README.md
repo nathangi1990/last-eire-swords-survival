@@ -31,9 +31,31 @@ Supabase project: `geawuhzpqlujsrruwdbl`. Account save slots use `survivor_save_
 
 Rollback references: `archive/pre-cleanup-2027-01-01`, `archive/production-before-restructure-2027-01-01`, `release/restructured-production`. Do not delete these during cleanup.
 
+## Production regression acceptance
+
+Use the canonical root URL on Android Chrome, iPhone Safari and desktop. Test on a spare save slot; never delete existing player progress for testing.
+
+| Gate | Acceptance criteria |
+| --- | --- |
+| Entry and menus | Account entry, guest entry, collapsed menus, release label, save-and-return, district camera selection; no developer overlay by default |
+| Castle | Road-to-gate alignment, continuous masonry and floor, open/close/repair gate, passage in both directions, flat and elevated terrain |
+| Diagnostics | Arrow expands/collapses statistics without firing or moving player; menu remains clear |
+| Persistence | Save and continue in same slot; authenticated Android-to-desktop and reverse; guest local save survives reload |
+| World | All district loads and travel, river crossings, interiors and stairs, property claims, named NPCs, missions, combat and vehicles |
+| Performance | Compare FPS/frame time and resource counts after repeated district transitions on physical devices |
+| Dependencies | Audit static and dynamic asset paths, licenses, missing resources and duplicates before deleting anything |
+
+Keep R20.4e as the stabilization baseline until these gates pass. No schema changes or paid infrastructure are required for this checklist. Archive branches must remain intact. A source commit is not equivalent to a verified live deployment.
+
 ## Gameplay roadmap after migration acceptance
 
-R20.4f resident simulation; R20.4g shipment improvements; R20.4h moving convoys; R20.4i construction; R20.5 regional systems and integration, performance and persistence improvements. Subsequent work includes convoy protection and expanded physical workers/facilities. Version sequencing is provisional; preserve existing functionality first.
+- R20.4f: visible residents, occupations and worker activity.
+- R20.4g: physical supply shipments and delivery visibility.
+- R20.4h: moving convoys, protection, breakdowns, delays and rescue.
+- R20.4i: autonomous construction and settlement upgrades.
+- R20.5: diplomacy, territorial control, patrols and regional emergencies.
+
+Version sequencing is provisional; preserve existing functionality first.
 
 ## Licensing
 
