@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for f in world-l37a-r204e.js account-r204e.js asset-cache-architecture.js src/core/*.js src/cache/*.js src/characters/*.js src/rendering/*.js; do
+          for f in world-l37a-r204e.js account-r204e.js terrain-engine.js asset-cache-architecture.js src/core/*.js src/cache/*.js src/characters/*.js src/rendering/*.js; do
             node --input-type=module --check < "$f" || exit 1
           done
       - run: python scripts/prepare_runtime_assets.py > asset-audit.json
