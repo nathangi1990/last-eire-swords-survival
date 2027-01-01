@@ -25,6 +25,17 @@ jobs:
       - run: python scripts/audit_animation_compatibility.py > animation-compatibility.json
       - run: python scripts/audit_retarget_skeletons.py > retarget-skeletons.json
       - run: python scripts/audit_archive_licenses.py > archive-license-evidence.json
+      - name: Summarize evidence and skeleton mappings
+        run: |
+          python - <<'PY'
+          import json
+          for r in json.load(open('retarget-skeletons.json')):
+              print(r['id'], 'matched', len(r['candidateMapping']), 'of', len(r['sourceJoints']))
+              print('TARGET JOINTS:', [(j['index'],j['name'],j['parent']) for j in r['targetJoints']])
+              print('SOURCE JOINTS:', [(j['index'],j['name'],j['parent']) for j in r['sourceJoints']])
+          for r in json.load(open('archive-license-evidence.json'))['evidence']:
+              print(r['archive'],r.get('member'),r.get('evidence','')[:2000])
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-audits
