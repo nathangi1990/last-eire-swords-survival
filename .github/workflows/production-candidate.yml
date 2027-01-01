@@ -2,10 +2,11 @@ name: Production candidate validation
 on:
   push:
     branches: [production-candidate]
+    paths-ignore: ['docs/**','README.md']
   workflow_dispatch:
 concurrency:
   group: production-candidate-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
