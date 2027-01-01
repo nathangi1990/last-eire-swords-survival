@@ -51,6 +51,7 @@ try{
   await page.screenshot({path:'production-evidence/gameplay.png'});
   console.log('Survival mode and movement input smoke test passed');
   const beforeFire=await page.evaluate(()=>window.lastEireDiagnostics());
+  assert.ok(beforeFire.playing&&beforeFire.hp>0,'Player must be alive before weapon test');
   const fire=page.locator('#fire');
   const bounds=await fire.boundingBox();
   assert.ok(bounds,'Fire control missing');
@@ -58,7 +59,7 @@ try{
   await page.mouse.down();
   try{await page.waitForFunction(a=>window.lastEireDiagnostics().ammo<a,beforeFire.ammo,{timeout:15000});}finally{await page.mouse.up();}
   const afterFire=await page.evaluate(()=>window.lastEireDiagnostics());
-  await page.getByRole('button',{name:'Reload',exact:true}).click();
+  await page.locator('#weapon-reload').click();
   await page.waitForFunction(a=>window.lastEireDiagnostics().ammo>a,afterFire.ammo,{timeout:20000});
   const afterReload=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(afterReload.reserve<afterFire.reserve,'Reload must consume reserve ammunition');
