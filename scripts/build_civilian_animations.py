@@ -1,6 +1,6 @@
 import pathlib,struct,json,copy,hashlib
 from retarget_bone_mapping import mapping as anatomical_mapping
-from retarget_rotations import corrected,rest_world
+from retarget_rotations import corrected,rest_world,local_rotation
 root=pathlib.Path(__file__).resolve().parents[1]
 def read(p):
  b=p.read_bytes(); magic,v,n=struct.unpack_from('<4sII',b);assert magic==b'glTF' and v==2 and n==len(b)
@@ -50,7 +50,8 @@ for m in manifest['models']:
    a=src['accessors'][ai];v=src['bufferViews'][a['bufferView']]
    assert a['componentType']==5126 and a['type']=='VEC4' and 'sparse' not in a
    start=v.get('byteOffset',0)+a.get('byteOffset',0);stride=v.get('byteStride',16)
-   sl=src['nodes'][si].get('rotation',[0,0,0,1]);tl=g['nodes'][ti].get('rotation',[0,0,0,1])
+   if 'matrix' in g['nodes'][ti]:raise ValueError('animated target matrix requires TRS conversion')
+   sl=local_rotation(src['nodes'][si]);tl=local_rotation(g['nodes'][ti])
    raw=bytearray();prev=None
    for k in range(a['count']):
     q=corrected(struct.unpack_from('<4f',sb,start+k*stride),sl,tl,sw(si),tw(ti))
