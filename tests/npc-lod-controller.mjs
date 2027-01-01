@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const policy=url(await readFile(new URL('../src/rendering/npc-lod-policy.js',import.meta.url),'utf8'));
+const source=(await readFile(new URL('../src/rendering/npc-lod-controller.js',import.meta.url),'utf8')).replace('./npc-lod-policy.js',policy);
+const {createNpcLODController,transferAnimationPhase}=await import(url(source));
+const pending=[],attached=[],released=[];
+const c=createNpcLODController({load:t=>new Promise(resolve=>pending.push({t,resolve})),attach:x=>attached.push(x),release:x=>released.push(x)});
+const a=c.update(5),b=c.update(35);pending[1].resolve('medium');await b;pending[0].resolve('near');await a;
+assert.deepEqual(attached,['medium']);assert.deepEqual(released,['near']);assert.equal(c.tier,1);
+const d=c.update(60);pending[2].resolve('far');await d;assert.equal(c.tier,2);assert.deepEqual(released,['near','medium']);
+await c.update(100);assert.equal(c.tier,null);assert.deepEqual(released,['near','medium','far']);
+const e=c.update(5);c.dispose();pending[3].resolve('late');await e;assert.equal(released.at(-1),'late');
+const old={time:1,getClip:()=>({duration:2})},next={time:0,getClip:()=>({duration:4})};transferAnimationPhase(old,next);assert.equal(next.time,2);
+console.log('NPC LOD controller tests passed');
