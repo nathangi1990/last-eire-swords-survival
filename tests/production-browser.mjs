@@ -29,14 +29,17 @@ try{
   for(const [district,selector] of [['manor','[data-district="manor"]'],['ridge','#ridge']]){
    const button=page.locator(selector);
    await button.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
-   await Promise.all([page.waitForResponse(r=>r.url().endsWith('/assets/maps/'+district+'.json')&&r.ok(),{timeout:120000}),button.click({timeout:60000})]);
-   await page.waitForFunction(()=>{const s=document.querySelector('#status')?.textContent||'';return !s.startsWith('Loading ')&&(s.includes('mapped tree sites')||s.includes('estimated vegetation'))},{},{timeout:120000});
+   await button.click({timeout:60000});
+   await page.waitForFunction(d=>{const s=window.lastEireDiagnostics?.();return s?.area===d&&s.ready&&!s.mapLoading&&!s.demo},district,{timeout:180000});
    await page.screenshot({path:'production-evidence/district-'+district+'.png'});
    console.log('Bundled district map loaded:',district);
   }
   await page.locator('#play').click();
   await page.waitForFunction(()=>document.querySelector('#hud')?.hidden===false,{},{timeout:120000});
+  const initial=await page.evaluate(()=>window.lastEireDiagnostics());
+  assert.ok(initial.playing&&!initial.demo&&initial.enemies>0,'Expected real survival scene with enemies');
   if(mobile){await page.locator('[data-key="w"]').tap();}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');}
+  console.log('Runtime diagnostics:',await page.evaluate(()=>window.lastEireDiagnostics()));
   console.log('Viewport:',mobile?'mobile landscape':'desktop','elapsed milliseconds:',Date.now()-started);
   const frameTimes=await page.evaluate(()=>new Promise(resolve=>{const times=[];let last=performance.now();function sample(now){times.push(now-last);last=now;if(times.length>=120)resolve(times.slice(1));else requestAnimationFrame(sample)}requestAnimationFrame(sample)}));
   const sorted=[...frameTimes].sort((a,b)=>a-b);
