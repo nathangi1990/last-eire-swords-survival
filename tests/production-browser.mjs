@@ -26,7 +26,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('le-r190-guest-slot-1'))?.data));
   console.log('Guest save and continue round trip passed');
-  for(const [district,selector] of [['manor','[data-district="manor"]'],['ridge','#ridge']]){
+  for(const [district,selector] of [['manor','[data-district="manor"]'],['balheary','[data-district="balheary"]'],['malahide','[data-district="malahide"]'],['airport','[data-district="airport"]'],['ridge','#ridge']]){
    const button=page.locator(selector);
    await button.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
    await button.click({timeout:60000});
