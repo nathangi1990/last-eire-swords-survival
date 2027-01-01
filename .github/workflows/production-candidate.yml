@@ -1,0 +1,28 @@
+name: Production candidate validation
+on:
+  push:
+    branches: [production-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/validate_production.py
+      - run: |
+          for f in world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js src/*/*.js; do
+            node --input-type=module --check < "$f" || exit 1
+          done
+      - run: |
+          mkdir -p production-build
+          cp index.html game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md production-build/
+          cp -r assets src licenses production-build/
+          rm -rf production-build/assets/npcs/packs production-build/assets/characters/player/models/source production-build/assets/npcs/review
+          du -sb production-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-candidate-playable
+          path: production-build/
+          retention-days: 3
