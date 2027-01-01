@@ -61,5 +61,30 @@
       "checked": "2027-01-01",
       "status": "publisher licence confirmed; local binary provenance pending"
     }
+  ],
+  "archiveEvidence": [
+    {
+      "scope": "assets/buildings/swords-castle/packs/swords-castle-textures.zip",
+      "document": "CREDITS.txt",
+      "creator": "Poly Haven",
+      "license": "CC0-1.0",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/environment/packs/last-eire-environment-part-3.zip!assets/environment/third-party/cheapwater-main",
+      "document": "LICENSE",
+      "creator": "Mirko Kunze",
+      "license": "MIT",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/environment/packs/last-eire-environment-part-3.zip!assets/environment/third-party/nature-countryside-low-poly-3d-models",
+      "document": "LICENSE",
+      "license": "CC0-1.0",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    }
   ]
 }
