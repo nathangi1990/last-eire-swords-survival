@@ -10,7 +10,8 @@ src,sb=read(root/'assets/animations/quaternius/UAL1_Standard.glb')
 manifest=json.loads((root/'assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())
 out=[]
 for m in manifest['models']:
- if m['id'] not in ('male','female'):continue
+ if not m['skins']:continue
+ if not (root/m['path']).exists():continue
  g,b=read(root/m['path']);b=pad(b);offset=len(b)
  assert len(g['buffers'])==len(src['buffers'])==1
  joints={i for s in g['skins'] for i in s['joints']}
@@ -42,8 +43,8 @@ for m in manifest['models']:
  g['animations']=clips;b=pad(b+sb);g['buffers'][0]['byteLength']=len(b)
  j=pad(json.dumps(g,separators=(',',':')).encode(),b' ')
  data=struct.pack('<4sII',b'glTF',2,28+len(j)+len(b))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(b),b'BIN\0')+b
- p=root/'assets/npcs/animated/civilians'/ (m['id']+'.glb');p.parent.mkdir(parents=True,exist_ok=True)
+ p=root/'assets/npcs/animated'/m['role']/(m['id']+'.glb');p.parent.mkdir(parents=True,exist_ok=True)
  if len(data)>=24000000:out.append({'id':m['id'],'status':'size limit exceeded'});continue
- p.write_bytes(data);out.append({'id':m['id'],'path':str(p.relative_to(root)),'clips':[a.get('name') for a in clips],'sha256':hashlib.sha256(data).hexdigest(),'license':'CC0-1.0','source':m['source'],'animationSource':'assets/animations/quaternius/UAL1_Standard.glb','production_approved':False,'note':'Exact joint-name mapping; rest pose and visual tests pending'})
+ p.write_bytes(data);out.append({'id':m['id'],'path':str(p.relative_to(root)),'clips':[a.get('name') for a in clips],'sha256':hashlib.sha256(data).hexdigest(),'license':m['license'],'author':m['author'],'source':m['source'],'animationSource':'assets/animations/quaternius/UAL1_Standard.glb','production_approved':False,'note':'Exact joint-name mapping; rest pose and visual tests pending'})
 p=root/'assets/npcs/animated/manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(out,indent=2))
 print(json.dumps(out,indent=2))
