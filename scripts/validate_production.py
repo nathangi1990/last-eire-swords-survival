@@ -14,6 +14,7 @@ def check(p):
  for ref in re.findall(r'["\x27]((?:\./)?assets/[^"\x27\s`$]+\.(?:glb|zip|json|gz|png|jpg|webp))["\x27]',s):
   check(root/ref)
 for p in entries:check(root/p)
-assert 'game-l37a-r204e.html' in (root/'index.html').read_text()
+assert './src/account/account.js' in (root/'index.html').read_text()
+assert './index.html' in (root/'game-l37a-r204e.html').read_text()
 print(json.dumps({'checked':len(checked),'missing':missing,'scope':'literal local imports and asset paths; dynamic references require browser tests'},indent=2))
 assert not missing,missing
