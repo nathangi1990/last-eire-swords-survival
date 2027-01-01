@@ -1,4 +1,4 @@
-import bpy,json,pathlib,hashlib
+import bpy,json,pathlib,hashlib,os
 root=pathlib.Path.cwd()
 models=json.loads((root/'assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())['models']
 out=root/'assets/npcs/lod-review';out.mkdir(parents=True,exist_ok=True)
@@ -6,7 +6,7 @@ rows=[]
 def triangles(meshes):
  return sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in meshes)
 for m in models:
- if m['id'] not in ('builder','0259'):continue
+ if m['id'] not in os.environ.get('NPC_LOD_IDS','builder,0259').split(','):continue
  source=root/('assets/npcs/animated/workers/builder.glb' if m['id']=='builder' else m['path'])
  for target in (15000,5000,1500):
   bpy.ops.wm.read_factory_settings(use_empty=True)
