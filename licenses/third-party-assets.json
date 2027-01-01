@@ -15,5 +15,38 @@
     "environment",
     "animations",
     "audio"
+  ],
+  "publisherChecks": [
+    {
+      "ids": [
+        "male",
+        "female"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "checked": "2027-01-01",
+      "status": "publisher licence confirmed"
+    },
+    {
+      "ids": [
+        "UAL1"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "checked": "2027-01-01",
+      "status": "candidate; not acquired"
+    },
+    {
+      "ids": [
+        "UAL2"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "checked": "2027-01-01",
+      "status": "candidate; not acquired"
+    }
   ]
 }
