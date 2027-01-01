@@ -15,6 +15,15 @@ try{
   await page.getByRole('button',{name:'Slot 1 · New game',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
   assert.ok(await page.locator('canvas').count());
+  await page.screenshot({path:'production-evidence/first-startup.png'});
+  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('le-r190-guest-slot-1')));
+  assert.ok(before?.data);
+  await page.getByRole('button',{name:'Save and return to account menu'}).click();
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
+  await page.getByRole('button',{name:/Slot 1 · Continue/}).click();
+  await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('le-r190-guest-slot-1'))?.data));
+  console.log('Guest save and continue round trip passed');
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(missing.length,0,missing.join('\n'));
   console.log('Guest account, new local save and engine startup passed');
