@@ -23,3 +23,6 @@
 4. Promote a reviewed production-only tree to main, preserving history and rollback commit. Do not publish unapproved NPC research assets. Ensure the actual Pages source matches the intended production tree.
 5. Verify root and legacy URLs, account redirects, service worker, district loading and save continuation on the live site.
 6. If a release-blocking regression occurs, restore the previous production tree in a new commit; avoid rewriting main history. Verify Pages redeployment.
+
+## Live backend metadata verification
+Read-only SQL metadata inspection confirmed public.survivor_save_slots has user_id uuid, slot smallint, progress jsonb, updated_at timestamptz; RLS enabled; authenticated SELECT granted; own_slots ALL policy uses auth.uid() = user_id for USING and WITH CHECK. No player rows accessed and no changes made. End-to-end authenticated browser test remains required.
