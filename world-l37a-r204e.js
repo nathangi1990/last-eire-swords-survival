@@ -1364,7 +1364,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(lo
   for(const {entry:e} of sites)for(const d of [1.8,2.4,1.2]){
    const x=e.x+e.nx*d,z=e.z+e.nz*d;
    if(!specialClearPoint(x,z))continue;
-   player.position.set(x,0,z);keys.clear();firing=false;return true;
+   player.position.set(x,0,z);keys.clear();firing=false;exploreClock=0;explorationTick(0);return exploreTarget!==null;
   }
   return false;
  };
