@@ -21,6 +21,7 @@ jobs:
           python - <<'PY'
           import json,pathlib,struct,hashlib
           rows=json.loads(pathlib.Path('assets/npcs/rigged-lod-review/manifest.json').read_text())
+          originals={x['id']:x for x in json.loads(pathlib.Path('assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())['models']}
           assert len(rows)==3
           for r in rows:
               b=pathlib.Path(r['path']).read_bytes()
@@ -28,6 +29,7 @@ jobs:
               g=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
               assert g.get('skins') and len(g.get('animations',[]))>=3
               assert not r['production_approved']
+              assert all(r[k]==originals[r['id']][k] for k in ('author','source','license'))
               print(r['id'],len(g['animations']))
           PY
       - uses: actions/upload-artifact@v4
