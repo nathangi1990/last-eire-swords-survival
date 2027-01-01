@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 await mkdir('production-evidence',{recursive:true});
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:800}});
+ const mobile=process.env.TEST_MOBILE==='1';
+ const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:800},hasTouch:mobile,isMobile:mobile});
+ const started=Date.now();
  const errors=[],missing=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8000/')&&r.status()>=400)missing.push(r.url())});
@@ -34,7 +36,8 @@ try{
   }
   await page.locator('#play').click();
   await page.waitForFunction(()=>document.querySelector('#hud')?.hidden===false,{},{timeout:120000});
-  await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');
+  if(mobile){await page.locator('[data-key="w"]').tap();}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');}
+  console.log('Viewport:',mobile?'mobile landscape':'desktop','elapsed milliseconds:',Date.now()-started);
   await page.screenshot({path:'production-evidence/gameplay.png'});
   console.log('Survival mode and movement input smoke test passed');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
