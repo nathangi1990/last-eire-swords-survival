@@ -1,4 +1,6 @@
 import pathlib,struct,json,copy,hashlib
+from retarget_bone_mapping import mapping as anatomical_mapping
+from retarget_rotations import corrected,rest_world
 root=pathlib.Path(__file__).resolve().parents[1]
 def read(p):
  b=p.read_bytes(); magic,v,n=struct.unpack_from('<4sII',b);assert magic==b'glTF' and v==2 and n==len(b)
@@ -39,12 +41,45 @@ for m in manifest['models']:
   for s in q['samplers']:s['input']=accessor(s['input']);s['output']=accessor(s['output'])
   clips.append(q)
  if not clips:
+  sj=[{'index':i,'name':src['nodes'][i].get('name','')} for i in sorted({i for skin in src['skins'] for i in skin['joints']})]
+  tj=[{'index':i,'name':g['nodes'][i].get('name','')} for i in sorted(joints)]
+  aliases={x['source']:x['target'] for x in anatomical_mapping(sj,tj)}
+  sw,tw=rest_world(src['nodes']),rest_world(g['nodes'])
+  extra=bytearray()
+  def rotation_accessor(ai,si,ti):
+   a=src['accessors'][ai];v=src['bufferViews'][a['bufferView']]
+   assert a['componentType']==5126 and a['type']=='VEC4' and 'sparse' not in a
+   start=v.get('byteOffset',0)+a.get('byteOffset',0);stride=v.get('byteStride',16)
+   sl=src['nodes'][si].get('rotation',[0,0,0,1]);tl=g['nodes'][ti].get('rotation',[0,0,0,1])
+   raw=bytearray();prev=None
+   for k in range(a['count']):
+    q=corrected(struct.unpack_from('<4f',sb,start+k*stride),sl,tl,sw(si),tw(ti))
+    if prev and sum(x*y for x,y in zip(prev,q))<0:q=tuple(-x for x in q)
+    raw.extend(struct.pack('<4f',*q));prev=q
+   vi=len(g['bufferViews']);g['bufferViews'].append({'buffer':0,'byteOffset':offset+len(sb)+len(extra),'byteLength':len(raw)})
+   extra.extend(raw);idx=len(g['accessors']);g['accessors'].append({'bufferView':vi,'componentType':5126,'count':a['count'],'type':'VEC4'});return idx
+  try:
+   if len(aliases)<20:raise ValueError('insufficient anatomical mapping')
+   for a in src['animations']:
+    if a.get('name') not in ('Idle_Loop','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop','Fixing_Kneeling','Idle_Talking_Loop'):continue
+    q={'name':a['name'],'channels':[],'samplers':[]}
+    for c in a['channels']:
+     t=c['target'];si=t['node'];ti=aliases.get(si);sam=a['samplers'][c['sampler']]
+     if ti is None or t['path']!='rotation' or sam.get('interpolation','LINEAR') not in ('LINEAR','STEP'):continue
+     idx=rotation_accessor(sam['output'],si,ti)
+     q['channels'].append({'sampler':len(q['samplers']),'target':{'node':ti,'path':'rotation'}})
+     q['samplers'].append({'input':accessor(sam['input']),'output':idx,'interpolation':sam.get('interpolation','LINEAR')})
+    if len(q['channels'])>=15:clips.append(q)
+  except (ValueError,AssertionError,struct.error) as e:
+   clips=[];print('Retarget skipped',m['id'],str(e))
+  if clips:b=pad(b+sb+extra);offset=None
+ if not clips:
   out.append({'id':m['id'],'status':'no exact channel mapping'});continue
- g['animations']=clips;b=pad(b+sb);g['buffers'][0]['byteLength']=len(b)
+ g['animations']=clips;b=pad(b+sb) if offset is not None else b;g['buffers'][0]['byteLength']=len(b)
  j=pad(json.dumps(g,separators=(',',':')).encode(),b' ')
  data=struct.pack('<4sII',b'glTF',2,28+len(j)+len(b))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(b),b'BIN\0')+b
  p=root/'assets/npcs/animated'/m['role']/(m['id']+'.glb');p.parent.mkdir(parents=True,exist_ok=True)
  if len(data)>=24000000:out.append({'id':m['id'],'status':'size limit exceeded'});continue
- p.write_bytes(data);out.append({'id':m['id'],'path':str(p.relative_to(root)),'clips':[a.get('name') for a in clips],'sha256':hashlib.sha256(data).hexdigest(),'license':m['license'],'author':m['author'],'source':m['source'],'animationSource':'assets/animations/quaternius/UAL1_Standard.glb','production_approved':False,'note':'Exact joint-name mapping; rest pose and visual tests pending'})
+ p.write_bytes(data);out.append({'id':m['id'],'path':str(p.relative_to(root)),'clips':[a.get('name') for a in clips],'sha256':hashlib.sha256(data).hexdigest(),'license':m['license'],'author':m['author'],'source':m['source'],'animationSource':'assets/animations/quaternius/UAL1_Standard.glb','production_approved':False,'note':'Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale'})
 p=root/'assets/npcs/animated/manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(out,indent=2))
 print(json.dumps(out,indent=2))
