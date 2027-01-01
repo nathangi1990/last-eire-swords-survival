@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/validate_production.py
+      - run: python scripts/audit_production_districts.py
       - run: |
           for f in world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js src/*/*.js; do
             node --input-type=module --check < "$f" || exit 1
