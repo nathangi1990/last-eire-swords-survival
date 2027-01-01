@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [architecture-restructure]
-    paths: [scripts/build_biohazard_rig.py, .github/workflows/build-biohazard-rig.yml]
+    paths: [scripts/build_biohazard_rig.py, scripts/validate_biohazard_rig.py, .github/workflows/build-biohazard-rig.yml]
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/build_biohazard_rig.py
+      - run: python scripts/validate_biohazard_rig.py | tee assets/npcs/rigged-review/validation.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: biohazard-rig-review
