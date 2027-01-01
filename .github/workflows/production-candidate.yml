@@ -3,11 +3,15 @@ on:
   push:
     branches: [production-candidate]
   workflow_dispatch:
+concurrency:
+  group: production-candidate-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +30,7 @@ jobs:
           rm -rf production-build/assets/npcs/packs production-build/assets/characters/player/models/source production-build/assets/npcs/review
           du -sb production-build
       - uses: actions/upload-artifact@v4
+        if: matrix.mobile == '0'
         with:
           name: production-candidate-playable-${{ matrix.mobile }}
           path: production-build/
