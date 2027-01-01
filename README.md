@@ -60,3 +60,12 @@ Version sequencing is provisional; preserve existing functionality first.
 ## Licensing
 
 See [credits](credits.html) and [third-party notices](THIRD_PARTY_NOTICES.md). Preserve OpenStreetMap attribution and asset redistribution rights; no extracted Google Maps assets. Maintain the free-budget deployment.
+
+## Production audit — 2027-01-01
+
+- Recursive main tree: 132 files, 361,457,360 bytes before this documentation update; no identical Git blob hashes across files.
+- Both archive branches and release/restructured-production verified present.
+- Canonical index and historical R20.4e redirect verified in source.
+- Pages deployment 035def7995456940e60c715d6b81b204fd5b283f succeeded; subsequent bc5a27db4db52e121d9487338b984ba6d59bd9ff was in progress at audit time.
+- Initial static import and asset literal review completed; dynamic archive members and runtime requests still require validation. Do not remove archives based on filename alone.
+- Physical device and authenticated save acceptance remain open. No gameplay expansion until migration regressions are resolved.
