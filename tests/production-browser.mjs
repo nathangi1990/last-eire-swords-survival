@@ -36,6 +36,7 @@ try{
   }
   await page.locator('#play').click();
   await page.waitForFunction(()=>document.querySelector('#hud')?.hidden===false,{},{timeout:120000});
+  await page.waitForFunction(()=>{const s=window.lastEireDiagnostics?.();return s?.playing&&!s.demo&&s.enemies>0},{},{timeout:60000});
   const initial=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(initial.playing&&!initial.demo&&initial.enemies>0,'Expected real survival scene with enemies');
   if(mobile){await page.locator('[data-key="w"]').tap();}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');}
