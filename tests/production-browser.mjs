@@ -86,6 +86,12 @@ try{
   await page.waitForFunction(()=>window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
   await page.screenshot({path:'production-evidence/building-interior.png'});
   console.log('Building entry and interior activation passed');
+  const interior=await page.evaluate(()=>window.lastEireDiagnostics());
+  assert.ok(Number.isInteger(interior.interiorEnemies)&&interior.interiorEnemies>=0);
+  assert.ok(!interior.upperFloor,'Expected ground floor at entry');
+  assert.ok(await page.evaluate(()=>window.lastEireTestBuildingExitPosition?.()),'No safe exterior position');
+  await page.waitForFunction(()=>!window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
+  console.log('Interior cleanup after exterior positioning passed');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
   assert.ok(checkpoint,'Gameplay checkpoint missing');
   const point=JSON.parse(checkpoint);
