@@ -63,6 +63,21 @@ try{
   const afterReload=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(afterReload.reserve<afterFire.reserve,'Reload must consume reserve ammunition');
   console.log('Weapon fire and reload passed');
+  const vehicleEntry=page.getByRole('button',{name:/Enter vehicle · Fuel/});
+  if(await vehicleEntry.isVisible()){
+   await vehicleEntry.click();
+   await page.waitForFunction(()=>window.lastEireDiagnostics().driving);
+   const v=await page.evaluate(()=>window.lastEireDiagnostics());
+   assert.ok(Number.isFinite(v.vehicleFuelLitres));
+   await page.keyboard.down('w');
+   try{await page.waitForFunction(()=>Math.abs(window.lastEireDiagnostics().driveSpeed)>.5,{},{timeout:15000});}finally{await page.keyboard.up('w');}
+   await page.waitForFunction(()=>Math.abs(window.lastEireDiagnostics().driveSpeed)<.5,{},{timeout:15000});
+   const stopped=await page.evaluate(()=>window.lastEireDiagnostics());
+   assert.ok(stopped.vehicleFuelLitres<=v.vehicleFuelLitres);
+   await page.getByRole('button',{name:'Exit vehicle',exact:true}).click();
+   await page.waitForFunction(()=>!window.lastEireDiagnostics().driving,{},{timeout:15000});
+   console.log('Vehicle entry, acceleration, fuel and exit passed');
+  }else console.log('Vehicle scenario skipped: no accessible parked vehicle at player position');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
   assert.ok(checkpoint,'Gameplay checkpoint missing');
   const point=JSON.parse(checkpoint);
