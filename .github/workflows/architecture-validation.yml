@@ -16,6 +16,7 @@ jobs:
       - run: python scripts/prepare_runtime_assets.py > asset-audit.json
       - run: python scripts/audit_legacy_assets.py > legacy-audit.json
       - run: python scripts/audit_repository_layout.py > layout-audit.json
+      - run: python scripts/check_asset_licenses.py > license-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-audits
@@ -23,3 +24,4 @@ jobs:
             asset-audit.json
             legacy-audit.json
             layout-audit.json
+            license-audit.json
