@@ -440,7 +440,7 @@ const next=new T.BufferGeometry();next.setAttribute('position',new T.Float32Buff
 function castleTerrainDatum(x,z){const a=areas[area],cx=(-6.22013-a.lon)*111320*Math.cos(a.lat*Math.PI/180),cz=-(53.45983-a.lat)*111320;return world.children.some(o=>o.userData.terrainCastle)&&Math.hypot(x-cx,z-cz)<65?physicalHeight(cx,cz):null}
 // Mobile rendering recovery: keep simulation and render diagnostics separate.
 let safeGraphics=mobileLite,renderFault='';
-const graphicsInfo=document.createElement('small');graphicsInfo.style.cssText='position:fixed;left:12px;bottom:8px;z-index:90;background:#101719dd;color:#fff;max-width:85vw;pointer-events:none;display:none';document.body.append(graphicsInfo);
+const graphicsInfo=document.createElement('small');graphicsInfo.id='le-performance-diagnostics';graphicsInfo.style.cssText='position:fixed;left:12px;bottom:8px;z-index:90;background:#101719dd;color:#fff;max-width:85vw;pointer-events:none;display:none';document.body.append(graphicsInfo);
 const safeButton=document.createElement('button');safeButton.classList.add('le-hidden-developer-control');safeButton.textContent='Safe graphics / reset camera';document.getElementById('engine-build')?.after(safeButton);
 function recoverGraphics(){safeGraphics=true;traversal=false;physicalActive=false;traversalButton.textContent='Terrain traversal test: OFF';terrainButton.textContent='Inspect physical terrain';world.visible=true;actors.visible=true;ground.visible=true;world.position.y=0;renderer.shadowMap.enabled=false;renderer.setPixelRatio(.75);renderer.setSize(innerWidth,innerHeight);if(playing&&player){camera.position.copy(player.position).add(new T.Vector3(0,9,11));camera.lookAt(player.position);view=0;}graphicsInfo.style.display='block';}
 safeButton.onclick=recoverGraphics;
