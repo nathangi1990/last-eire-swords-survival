@@ -27,9 +27,9 @@ try{
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('le-r190-guest-slot-1'))?.data));
   console.log('Guest save and continue round trip passed');
   for(const [district,selector] of [['manor','[data-district="manor"]'],['ridge','#ridge']]){
-   const map=page.waitForResponse(r=>r.url().endsWith('/assets/maps/'+district+'.json')&&r.ok(),{timeout:120000});
-   await page.locator(selector).click();
-   await map;
+   const button=page.locator(selector);
+   await button.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+   await Promise.all([page.waitForResponse(r=>r.url().endsWith('/assets/maps/'+district+'.json')&&r.ok(),{timeout:120000}),button.click({timeout:60000})]);
    await page.waitForFunction(()=>{const s=document.querySelector('#status')?.textContent||'';return !s.startsWith('Loading ')&&(s.includes('mapped tree sites')||s.includes('estimated vegetation'))},{},{timeout:120000});
    await page.screenshot({path:'production-evidence/district-'+district+'.png'});
    console.log('Bundled district map loaded:',district);
@@ -54,5 +54,5 @@ try{
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(missing.length,0,missing.join('\n'));
   console.log('Guest account, new local save and engine startup passed');
- }finally{await page.screenshot({path:'production-evidence/startup.png'});console.log({errors,missing});}
+ }catch(e){console.error('Production regression failure:',e);throw e;}finally{await page.screenshot({path:'production-evidence/startup.png'});console.log({errors,missing});}
 }finally{await browser.close();}
