@@ -66,7 +66,8 @@ try{
   console.log('Weapon fire and reload passed');
   assert.ok(await page.evaluate(()=>window.lastEireTestParkedVehicle?.()),'No safe parked vehicle fixture found');
   await page.waitForFunction(()=>window.lastEireDiagnostics().nearbyVehicle,{},{timeout:15000});
-  const vehicleEntry=page.getByRole('button',{name:/Enter vehicle · Fuel/});
+  const vehicleEntry=page.locator('#vehicle-interaction');
+  await vehicleEntry.waitFor({state:'visible',timeout:20000});
   if(await vehicleEntry.isVisible()){
    await vehicleEntry.click();
    await page.waitForFunction(()=>window.lastEireDiagnostics().driving);
@@ -77,7 +78,7 @@ try{
    await page.waitForFunction(()=>Math.abs(window.lastEireDiagnostics().driveSpeed)<.5,{},{timeout:15000});
    const stopped=await page.evaluate(()=>window.lastEireDiagnostics());
    assert.ok(stopped.vehicleFuelLitres<=v.vehicleFuelLitres);
-   await page.getByRole('button',{name:'Exit vehicle',exact:true}).click();
+   await page.locator('#vehicle-interaction').click();
    await page.waitForFunction(()=>!window.lastEireDiagnostics().driving,{},{timeout:15000});
    console.log('Vehicle entry, acceleration, fuel and exit passed');
   }else assert.fail('Vehicle entry control not visible after fixture positioning');
