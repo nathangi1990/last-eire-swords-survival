@@ -13,6 +13,8 @@ for r in rows:
  assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
  assert all(r[k]==o[k] for k in ('license','author','source'))
  assert r['production_approved'] is False
+ actual=sum((g['accessors'][p['indices']]['count'] if 'indices' in p else g['accessors'][p['attributes']['POSITION']]['count'])//3 for mesh in g['meshes'] for p in mesh['primitives'] if p.get('mode',4)==4)
+ assert 0<actual<=r['target']*1.05
  assert 0<r['after']<=r['target']*1.05
  if r['id']=='builder':
   assert g.get('skins'), 'Builder skin lost'
