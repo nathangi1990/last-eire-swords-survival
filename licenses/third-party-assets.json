@@ -85,6 +85,14 @@
       "license": "CC0-1.0",
       "status": "included archive evidence inspected; scope limited to named collection",
       "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicle-assets.zip!kenney_car-kit.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 licence inspected; other vehicle assets not cleared",
+      "auditRun": 53180572333
     }
   ]
 }
