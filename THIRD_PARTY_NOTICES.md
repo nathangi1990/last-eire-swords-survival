@@ -41,3 +41,6 @@ Zombie models by vinish.dev, https://vinish.dev/free-3d-models/zombies, CC BY 4.
 - Mixed-source vehicle, interior and settlement packs remain under review; these notices do not clear their other members.
 
 - Kenney — Car Kit 3.1, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Included License.txt inspected in the nested kenney_car-kit.zip vehicle archive. Other vehicle models remain subject to separate provenance review.
+
+## Geographical data
+© OpenStreetMap contributors — https://www.openstreetmap.org/copyright — Open Database License (ODbL). Bundled map extracts are stored under assets/maps and assets/geodata.
