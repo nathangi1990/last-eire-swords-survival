@@ -1,0 +1,35 @@
+name: Build heavy survivor LOD candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: [.github/workflows/build-heavy-survivor-lods.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NPC_LOD_IDS: female_survivor_in_a_post-apocalyptic_setting,cardboard_backpack_survivor
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b --python-exit-code 1 --python scripts/build_npc_lods.py
+      - run: |
+          python - <<'PY'
+          import json,pathlib,hashlib
+          p=pathlib.Path('assets/npcs/lod-review/manifest.json')
+          rows=json.loads(p.read_text())
+          originals={x['id']:x for x in json.loads(pathlib.Path('assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())['models']}
+          assert len(rows)==6
+          for r in rows:
+              assert 0<r['after']<=r['target']*1.05
+              assert hashlib.sha256(pathlib.Path(r['path']).read_bytes()).hexdigest()==r['sha256']
+              assert all(r[k]==originals[r['id']][k] for k in ('author','source','license'))
+              assert r['production_approved'] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heavy-survivor-lod-review
+          path: assets/npcs/lod-review/
