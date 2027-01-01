@@ -105,6 +105,9 @@ try{
     console.log('Property fortification and material debit passed');
    }else console.log('Fortification not exercised: prerequisites not met');
   }else console.log('Property claim not exercised: requires cleared interior and sufficient materials');
+  // Interior cleanup requires no remaining infected. Do not silently skip a blocked exit.
+  const remaining=await page.evaluate(()=>window.lastEireDiagnostics().interiorEnemies);
+  console.log('Interior infected before exterior transition:',remaining);
   assert.ok(await page.evaluate(()=>window.lastEireTestBuildingExitPosition?.()),'No safe exterior position');
   await page.waitForFunction(()=>!window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
   console.log('Interior cleanup after exterior positioning passed');
