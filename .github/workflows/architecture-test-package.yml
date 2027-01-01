@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [architecture-restructure]
-    paths: ['.github/workflows/architecture-test-package.yml']
+    paths: ['.github/workflows/architecture-test-package.yml', 'previews/characters/**', 'licenses/**', 'credits.html', 'THIRD_PARTY_NOTICES.md', 'src/**', 'world-l37a-r204e.js', 'game-l37a-r204e.html']
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          python scripts/check_asset_licenses.py
           mkdir -p test-build
           cp game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md test-build/
           cp -r assets src previews licenses test-build/
