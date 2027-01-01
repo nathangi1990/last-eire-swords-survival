@@ -1,0 +1,19 @@
+{
+  "status": "provisional",
+  "npcCredits": "assets/npcs/source-metadata/NPC_Assets_Part_02/LICENSES.md",
+  "restricted": [
+    "NPC_Review_Small_Files.zip",
+    "apocalyptic_survivor.glb.part01",
+    "apocalyptic_survivor.glb.part02"
+  ],
+  "pendingCategories": [
+    "player",
+    "named-npcs",
+    "zombies",
+    "vehicles",
+    "buildings",
+    "environment",
+    "animations",
+    "audio"
+  ]
+}
