@@ -13,6 +13,8 @@ try{
  page.on('dialog',d=>d.accept());
  try{
   await page.goto('http://127.0.0.1:8000/game-l37a-r204e.html?regression=1',{timeout:90000});
+  assert.equal(new URL(page.url()).pathname,'/index.html');
+  assert.equal(new URL(page.url()).searchParams.get('regression'),'1');
   await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
   await page.getByRole('button',{name:'Slot 1 · New game',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
@@ -87,6 +89,9 @@ try{
   await page.waitForFunction(()=>window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
   await page.screenshot({path:'production-evidence/building-interior.png'});
   console.log('Building entry and interior activation passed');
+  // Deterministic localhost-only fixture exercises the real enemy death handler; not a combat test.
+  assert.ok(await page.evaluate(()=>window.lastEireTestClearInterior?.()),'Interior fixture failed');
+  await page.waitForFunction(()=>window.lastEireDiagnostics().interiorEnemies===0);
   const interior=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(Number.isInteger(interior.interiorEnemies)&&interior.interiorEnemies>=0);
   assert.ok(!interior.upperFloor,'Expected ground floor at entry');
