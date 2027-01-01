@@ -28,7 +28,7 @@ try{
    const map=page.waitForResponse(r=>r.url().endsWith('/assets/maps/'+district+'.json')&&r.ok(),{timeout:120000});
    await page.locator(selector).click();
    await map;
-   await page.waitForFunction(()=>{const s=document.querySelector('#status')?.textContent||'';return !s.startsWith('Loading ')&&s.includes('mapped tree sites')||s.includes('estimated vegetation')},{},{timeout:120000});
+   await page.waitForFunction(()=>{const s=document.querySelector('#status')?.textContent||'';return !s.startsWith('Loading ')&&(s.includes('mapped tree sites')||s.includes('estimated vegetation'))},{},{timeout:120000});
    await page.screenshot({path:'production-evidence/district-'+district+'.png'});
    console.log('Bundled district map loaded:',district);
   }
@@ -37,6 +37,17 @@ try{
   await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');
   await page.screenshot({path:'production-evidence/gameplay.png'});
   console.log('Survival mode and movement input smoke test passed');
+  const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
+  assert.ok(checkpoint,'Gameplay checkpoint missing');
+  const point=JSON.parse(checkpoint);
+  assert.ok(Number.isFinite(point.x)&&Number.isFinite(point.z));
+  await page.locator('#exit').click();
+  await page.getByRole('button',{name:'Save and return to account menu'}).click();
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
+  const persisted=await page.evaluate(()=>JSON.parse(localStorage.getItem('le-r190-guest-slot-1')).data['last-eire-checkpoint']);
+  assert.ok(persisted,'Checkpoint was not persisted');
+  assert.equal(JSON.parse(persisted).area,point.area);
+  console.log('Gameplay checkpoint persisted across reload');
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(missing.length,0,missing.join('\n'));
   console.log('Guest account, new local save and engine startup passed');
