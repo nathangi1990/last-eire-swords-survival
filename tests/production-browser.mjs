@@ -1,0 +1,22 @@
+import {chromium} from 'playwright';
+import {mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+await mkdir('production-evidence',{recursive:true});
+const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:800}});
+ const errors=[],missing=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8000/')&&r.status()>=400)missing.push(r.url())});
+ page.on('dialog',d=>d.accept());
+ try{
+  await page.goto('http://127.0.0.1:8000/',{timeout:90000});
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
+  await page.getByRole('button',{name:'Slot 1 · New game',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
+  assert.ok(await page.locator('canvas').count());
+  assert.equal(errors.length,0,errors.join('\n'));
+  assert.equal(missing.length,0,missing.join('\n'));
+  console.log('Guest account, new local save and engine startup passed');
+ }finally{await page.screenshot({path:'production-evidence/startup.png'});console.log({errors,missing});}
+}finally{await browser.close();}
