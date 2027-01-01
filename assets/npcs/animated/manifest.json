@@ -1,19 +1,79 @@
 [
   {
     "id": "alan_survivorrigged",
-    "status": "no exact channel mapping"
+    "path": "assets/npcs/animated/survivors/alan_survivorrigged.glb",
+    "clips": [
+      "Fixing_Kneeling",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop",
+      "Walk_Loop"
+    ],
+    "sha256": "c23c8b13298b0a45a9ffbc42e3835ec533f263fd062df970c32e559b8f661ad1",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "RRB STUDIOS (https://sketchfab.com/RRBSTUDIOS)",
+    "source": "https://sketchfab.com/3d-models/alan-survivorrigged-cca25ef7b9794d49b909022ed8e81f15",
+    "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
+    "production_approved": false,
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   },
   {
     "id": "builder",
-    "status": "no exact channel mapping"
+    "path": "assets/npcs/animated/workers/builder.glb",
+    "clips": [
+      "Fixing_Kneeling",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop",
+      "Walk_Loop"
+    ],
+    "sha256": "0f5e3e52e3a66561e31c3684e1c3a4e70edce701c0e60b1bac22b53666eabc2d",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "tech.service.allwe (https://sketchfab.com/tech.service.allwe)",
+    "source": "https://sketchfab.com/3d-models/builder-f4e63f6c603e4603b0df867648696e41",
+    "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
+    "production_approved": false,
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   },
   {
     "id": "car_mechanic_or_plumber",
-    "status": "no exact channel mapping"
+    "path": "assets/npcs/animated/workers/car_mechanic_or_plumber.glb",
+    "clips": [
+      "Fixing_Kneeling",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop",
+      "Walk_Loop"
+    ],
+    "sha256": "3bba1c3ed9427acb9d3022848818a29d0e2adb6d18422407d8fccad1fe5ca23e",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "ap-school (https://sketchfab.com/ap-school)",
+    "source": "https://sketchfab.com/3d-models/car-mechanic-or-plumber-e4add832e80b4e3a9f9f5569a33a2cd4",
+    "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
+    "production_approved": false,
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   },
   {
     "id": "scientist",
-    "status": "no exact channel mapping"
+    "path": "assets/npcs/animated/specialists/scientist.glb",
+    "clips": [
+      "Fixing_Kneeling",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop",
+      "Walk_Loop"
+    ],
+    "sha256": "44be7c4bccae56e2f897c353bc8049ee9a2cd0ccf603a57dd2da2ebc662a1def",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "author": "Geont (https://sketchfab.com/Fungler)",
+    "source": "https://sketchfab.com/3d-models/scientist-ed65738d0ed44e0ba8493af2d1a5112b",
+    "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
+    "production_approved": false,
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   },
   {
     "id": "female",
