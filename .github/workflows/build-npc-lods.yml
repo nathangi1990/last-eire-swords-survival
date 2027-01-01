@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [architecture-restructure]
-    paths: [scripts/build_npc_lods.py, .github/workflows/build-npc-lods.yml]
+    paths: [scripts/build_npc_lods.py, scripts/validate_npc_lods.py, .github/workflows/build-npc-lods.yml]
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: test -f scripts/validate_npc_lods.py
       - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
       - run: blender -b --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"
       - run: blender -b --python-exit-code 1 --python scripts/build_npc_lods.py
