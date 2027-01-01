@@ -1,8 +1,8 @@
-import {districtJSON,districtCacheStats} from './src/cache/district-cache.js';
-import {residentDetail,residentAnimationInterval} from './src/rendering/resident-lod.js';
-import {npcTemplate} from './src/characters/npc-templates.js';
-import {loadArchive,archiveStats} from './src/cache/archive-cache.js';
-import {assetURL,shrubURL} from './src/core/asset-registry.js';
+import {districtJSON,districtCacheStats} from '../cache/district-cache.js';
+import {residentDetail,residentAnimationInterval} from '../rendering/resident-lod.js';
+import {npcTemplate} from '../characters/npc-templates.js';
+import {loadArchive,archiveStats} from '../cache/archive-cache.js';
+import {assetURL,shrubURL} from '../core/asset-registry.js';
 import {loadTerrain} from './terrain-engine.js';
 import {adaptiveHeight} from './adaptive-terrain-x1.js';
 import * as T from 'https://esm.sh/three@0.170.0';

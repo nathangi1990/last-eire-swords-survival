@@ -23,12 +23,12 @@ jobs:
       - run: python scripts/audit_production_districts.py
       - run: node tests/settlement-rules.mjs
       - run: |
-          for f in world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js src/*/*.js; do
+          for f in asset-cache-architecture.js src/*/*.js; do
             node --input-type=module --check < "$f" || exit 1
           done
       - run: |
           mkdir -p production-build
-          cp index.html game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md production-build/
+          cp index.html game-l37a-r204e.html asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md production-build/
           cp -r assets src licenses production-build/
           rm -rf production-build/assets/npcs production-build/assets/characters/player/models/source
           test ! -d production-build/assets/npcs

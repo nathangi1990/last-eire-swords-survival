@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const source=fs.readFileSync(new URL('../world-l37a-r204e.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../src/world/world.js',import.meta.url),'utf8');
 const names=['propertyCondition','propertyDefenseLevel','propertyWorkers','propertyWorkerLimit','propertyOutput','propertyProduction','moraleEfficiency','settlementDemand','vehicleOverlap','vehicleCondition','enginePerformance','damageEngine','vehicleProtectionBreached','changePropertyWorkers'];
 // Extract the existing pure rules, not a second implementation.
 function extract(name){
