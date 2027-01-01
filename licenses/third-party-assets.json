@@ -1,0 +1,114 @@
+{
+  "status": "provisional",
+  "npcCredits": "assets/npcs/source-metadata/NPC_Assets_Part_02/LICENSES.md",
+  "restricted": [
+    "NPC_Review_Small_Files.zip",
+    "apocalyptic_survivor.glb.part01",
+    "apocalyptic_survivor.glb.part02"
+  ],
+  "pendingCategories": [
+    "player",
+    "named-npcs",
+    "zombies",
+    "vehicles",
+    "buildings",
+    "environment",
+    "animations",
+    "audio"
+  ],
+  "publisherChecks": [
+    {
+      "ids": [
+        "male",
+        "female"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "checked": "2027-01-01",
+      "status": "publisher licence confirmed"
+    },
+    {
+      "ids": [
+        "UAL1"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "checked": "2027-01-01",
+      "status": "acquired; checksum validated; included CC0 licence inspected",
+      "localPath": "assets/animations/quaternius/UAL1_Standard.glb",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "licensePath": "assets/animations/quaternius/License.txt"
+    },
+    {
+      "ids": [
+        "UAL2"
+      ],
+      "publisher": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "checked": "2027-01-01",
+      "status": "candidate; not acquired"
+    },
+    {
+      "ids": [
+        "vinish-zombies"
+      ],
+      "publisher": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "source": "https://vinish.dev/free-3d-models/zombies",
+      "checked": "2027-01-01",
+      "status": "publisher licence confirmed; local binary provenance pending"
+    }
+  ],
+  "archiveEvidence": [
+    {
+      "scope": "assets/buildings/swords-castle/packs/swords-castle-textures.zip",
+      "document": "CREDITS.txt",
+      "creator": "Poly Haven",
+      "license": "CC0-1.0",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/environment/packs/last-eire-environment-part-3.zip!assets/environment/third-party/cheapwater-main",
+      "document": "LICENSE",
+      "creator": "Mirko Kunze",
+      "license": "MIT",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/environment/packs/last-eire-environment-part-3.zip!assets/environment/third-party/nature-countryside-low-poly-3d-models",
+      "document": "LICENSE",
+      "license": "CC0-1.0",
+      "status": "included archive evidence inspected; scope limited to named collection",
+      "auditRun": 53172820619
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicle-assets.zip!kenney_car-kit.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 licence inspected; other vehicle assets not cleared",
+      "auditRun": 53180572333
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicles-01.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 notice confirmed; individual non-Kenney members not cleared",
+      "auditRun": 53180894266
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicles-02.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 notice confirmed; individual non-Kenney members not cleared",
+      "auditRun": 53180894266
+    }
+  ]
+}
