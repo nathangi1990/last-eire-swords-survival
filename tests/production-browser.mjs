@@ -12,7 +12,7 @@ try{
  page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8000/')&&r.status()>=400)missing.push(r.url())});
  page.on('dialog',d=>d.accept());
  try{
-  await page.goto('http://127.0.0.1:8000/',{timeout:90000});
+  await page.goto('http://127.0.0.1:8000/game-l37a-r204e.html?regression=1',{timeout:90000});
   await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
   await page.getByRole('button',{name:'Slot 1 · New game',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
@@ -64,6 +64,8 @@ try{
   const afterReload=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(afterReload.reserve<afterFire.reserve,'Reload must consume reserve ammunition');
   console.log('Weapon fire and reload passed');
+  assert.ok(await page.evaluate(()=>window.lastEireTestParkedVehicle?.()),'No safe parked vehicle fixture found');
+  await page.waitForFunction(()=>window.lastEireDiagnostics().nearbyVehicle,{},{timeout:15000});
   const vehicleEntry=page.getByRole('button',{name:/Enter vehicle · Fuel/});
   if(await vehicleEntry.isVisible()){
    await vehicleEntry.click();
@@ -78,7 +80,7 @@ try{
    await page.getByRole('button',{name:'Exit vehicle',exact:true}).click();
    await page.waitForFunction(()=>!window.lastEireDiagnostics().driving,{},{timeout:15000});
    console.log('Vehicle entry, acceleration, fuel and exit passed');
-  }else console.log('Vehicle scenario skipped: no accessible parked vehicle at player position');
+  }else assert.fail('Vehicle entry control not visible after fixture positioning');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
   assert.ok(checkpoint,'Gameplay checkpoint missing');
   const point=JSON.parse(checkpoint);
