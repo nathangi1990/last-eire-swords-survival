@@ -39,3 +39,5 @@ Zombie models by vinish.dev, https://vinish.dev/free-3d-models/zombies, CC BY 4.
 - Cheap Interactive Water — Copyright (c) 2024 Mirko Kunze, MIT; full notice retained inside environment part 3 archive.
 - Nature & Countryside low-poly models — CC0; included LICENSE in environment part 3 archive.
 - Mixed-source vehicle, interior and settlement packs remain under review; these notices do not clear their other members.
+
+- Kenney — Car Kit 3.1, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Included License.txt inspected in the nested kenney_car-kit.zip vehicle archive. Other vehicle models remain subject to separate provenance review.
