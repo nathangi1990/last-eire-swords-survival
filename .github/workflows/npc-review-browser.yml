@@ -1,0 +1,30 @@
+name: Full NPC review browser test
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: ['.github/workflows/npc-review-browser.yml','tests/npc-review-browser.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53181069930
+          name: unified-npc-review-centre
+          path: review-centre
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8000 --directory review-centre > /tmp/npc-http.log 2>&1 &
+          node tests/npc-review-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-npc-browser-evidence
+          path: browser-evidence/
