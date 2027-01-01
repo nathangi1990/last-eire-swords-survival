@@ -1,4 +1,5 @@
 import pathlib,json,struct,re,hashlib
+from retarget_bone_mapping import mapping as anatomical_mapping
 root=pathlib.Path(__file__).resolve().parents[1]
 def read(p):
  b=p.read_bytes();return json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
@@ -19,5 +20,5 @@ for m in manifest['models']:
  for j in source:
   candidates=[t for t in target if norm(t['name'])==norm(j['name'])]
   if len(candidates)==1:mapping.append({'source':j['index'],'target':candidates[0]['index'],'sourceName':j['name'],'targetName':candidates[0]['name']})
- rows.append({'id':m['id'],'sourceJoints':source,'targetJoints':target,'candidateMapping':mapping,'approved':False,'note':'Normalized names are suggestions only; validate hierarchy, local axes and rest pose before retargeting.'})
+ rows.append({'id':m['id'],'sourceJoints':source,'targetJoints':target,'candidateMapping':mapping,'anatomicalMapping':anatomical_mapping(source,target),'approved':False,'note':'Normalized names are suggestions only; validate hierarchy, local axes and rest pose before retargeting.'})
 print(json.dumps(rows,indent=2))
