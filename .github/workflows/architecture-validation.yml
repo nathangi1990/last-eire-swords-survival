@@ -23,6 +23,7 @@ jobs:
       - run: python scripts/audit_npc_rigs.py > npc-rig-audit.json
       - run: python scripts/audit_asset_provenance.py > provenance-audit.json
       - run: python scripts/audit_animation_compatibility.py > animation-compatibility.json
+      - run: python scripts/retarget_rotations.py
       - run: python scripts/audit_retarget_skeletons.py > retarget-skeletons.json
       - run: python scripts/audit_archive_licenses.py > archive-license-evidence.json
       - name: Summarize evidence and skeleton mappings
@@ -30,7 +31,7 @@ jobs:
           python - <<'PY'
           import json
           for r in json.load(open('retarget-skeletons.json')):
-              print(r['id'], 'matched', len(r['candidateMapping']), 'of', len(r['sourceJoints']))
+              print(r['id'], 'matched', len(r['candidateMapping']), 'of', len(r['sourceJoints']), 'anatomical', len(r.get('anatomicalMapping',[])))
               print('TARGET JOINTS:', [(j['index'],j['name'],j['parent']) for j in r['targetJoints']])
               print('SOURCE JOINTS:', [(j['index'],j['name'],j['parent']) for j in r['sourceJoints']])
           for r in json.load(open('archive-license-evidence.json'))['evidence']:
