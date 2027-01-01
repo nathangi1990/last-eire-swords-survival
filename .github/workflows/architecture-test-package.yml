@@ -1,0 +1,25 @@
+name: Architecture playable test package
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: ['.github/workflows/architecture-test-package.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p test-build
+          cp game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html test-build/
+          cp -r assets src previews test-build/
+          printf '<meta http-equiv="refresh" content="0;url=game-l37a-r204e.html">' > test-build/index.html
+          printf 'Serve this directory on a separate local origin using python -m http.server 8000. NPC inspector: /previews/characters/npc-inspector.html?model=0259. Use a test account; backend is not isolated.\n' > test-build/TESTING.txt
+          du -sh test-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-playable-test
+          path: test-build/
+          retention-days: 3
