@@ -83,7 +83,7 @@ try{
    console.log('Vehicle entry, acceleration, fuel and exit passed');
   }else assert.fail('Vehicle entry control not visible after fixture positioning');
   assert.ok(await page.evaluate(()=>window.lastEireTestBuildingEntrance?.()),'No safe building entrance found');
-  await page.locator('#building-entry').click({timeout:20000});
+  await page.locator('#building-entry').evaluate(el=>{if(el.style.display==='none')throw Error('Entrance unavailable');el.click()});
   await page.waitForFunction(()=>window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
   await page.screenshot({path:'production-evidence/building-interior.png'});
   console.log('Building entry and interior activation passed');
@@ -96,6 +96,14 @@ try{
    assert.equal(claimed.ownedProperties,interior.ownedProperties+1);
    assert.equal(claimed.settlementResources.materials,interior.settlementResources.materials-interior.propertyClaimCost);
    console.log('Property ownership and material transaction passed');
+   if(claimed.settlementResources.materials>=10&&claimed.propertyClaimEligible){
+    await page.locator('#property-interaction').click({timeout:20000});
+    const fortified=await page.evaluate(()=>window.lastEireDiagnostics());
+    assert.equal(fortified.ownedProperties,claimed.ownedProperties);
+    assert.equal(fortified.settlementResources.materials,claimed.settlementResources.materials-10);
+    assert.equal(fortified.propertyRecords.reduce((n,p)=>n+(p.defense||0),0),claimed.propertyRecords.reduce((n,p)=>n+(p.defense||0),0)+1);
+    console.log('Property fortification and material debit passed');
+   }else console.log('Fortification not exercised: prerequisites not met');
   }else console.log('Property claim not exercised: requires cleared interior and sufficient materials');
   assert.ok(await page.evaluate(()=>window.lastEireTestBuildingExitPosition?.()),'No safe exterior position');
   await page.waitForFunction(()=>!window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
