@@ -47,6 +47,16 @@
       "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
       "checked": "2027-01-01",
       "status": "candidate; not acquired"
+    },
+    {
+      "ids": [
+        "vinish-zombies"
+      ],
+      "publisher": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "source": "https://vinish.dev/free-3d-models/zombies",
+      "checked": "2027-01-01",
+      "status": "publisher licence confirmed; local binary provenance pending"
     }
   ]
 }
