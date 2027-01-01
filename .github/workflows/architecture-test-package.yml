@@ -20,6 +20,7 @@ jobs:
           test ! -e test-build/assets/npcs/review
           printf '<meta http-equiv="refresh" content="0;url=game-l37a-r204e.html">' > test-build/index.html
           printf 'Serve this directory on a separate local origin using python -m http.server 8000. NPC inspector: /previews/characters/npc-inspector.html?model=0259. Use a test account; backend is not isolated.\n' > test-build/TESTING.txt
+          python -c "import json,pathlib; p=pathlib.Path('test-build'); m=json.loads((p/'assets/npcs/animated/manifest.json').read_text()); assert len([x for x in m if x.get('path')])==6; assert all((p/x['path']).is_file() for x in m if x.get('path'))"
           test -f test-build/assets/npcs/animated/civilians/male.glb
           test -f test-build/assets/npcs/animated/civilians/female.glb
           printf '\nAnimated inspector: /previews/characters/npc-inspector.html?model=male-animated or female-animated. Review candidates only.\n' >> test-build/TESTING.txt
