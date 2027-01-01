@@ -13,8 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p test-build
-          cp game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html test-build/
-          cp -r assets src previews test-build/
+          cp game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md test-build/
+          cp -r assets src previews licenses test-build/
+          rm -rf test-build/assets/npcs/review
+          test ! -e test-build/assets/npcs/review
           printf '<meta http-equiv="refresh" content="0;url=game-l37a-r204e.html">' > test-build/index.html
           printf 'Serve this directory on a separate local origin using python -m http.server 8000. NPC inspector: /previews/characters/npc-inspector.html?model=0259. Use a test account; backend is not isolated.\n' > test-build/TESTING.txt
           du -sh test-build
