@@ -20,6 +20,7 @@ jobs:
       - run: python scripts/audit_legacy_assets.py > legacy-audit.json
       - run: python scripts/audit_repository_layout.py > layout-audit.json
       - run: python scripts/check_asset_licenses.py > license-audit.json
+      - run: python scripts/audit_npc_rigs.py > npc-rig-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-audits
@@ -28,3 +29,4 @@ jobs:
             legacy-audit.json
             layout-audit.json
             license-audit.json
+            npc-rig-audit.json
