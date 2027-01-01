@@ -1,7 +1,8 @@
-import json,pathlib,struct,math
+import json,pathlib,struct,math,sys
 root=pathlib.Path(__file__).resolve().parents[1]
 rows=[]
-for m in json.loads((root/'assets/npcs/animated/manifest.json').read_text()):
+manifest=json.loads((root/(sys.argv[1] if len(sys.argv)>1 else 'assets/npcs/animated/manifest.json')).read_text())
+for m in manifest if isinstance(manifest,list) else [manifest]:
  if not m.get('path'):continue
  b=(root/m['path']).read_bytes()
  magic,version,size=struct.unpack_from('<4sII',b);assert (magic,version,size)==(b'glTF',2,len(b))
