@@ -8,6 +8,10 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mobile: ['0','1']
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/validate_production.py
@@ -23,16 +27,16 @@ jobs:
           du -sb production-build
       - uses: actions/upload-artifact@v4
         with:
-          name: production-candidate-playable
+          name: production-candidate-playable-${{ matrix.mobile }}
           path: production-build/
           retention-days: 3
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
           python -m http.server 8000 --directory production-build > /tmp/production-http.log 2>&1 &
-          node tests/production-browser.mjs
+          TEST_MOBILE=${{ matrix.mobile }} node tests/production-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: production-browser-evidence
+          name: production-browser-evidence-${{ matrix.mobile }}
           path: production-evidence/
