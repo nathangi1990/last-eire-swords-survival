@@ -81,6 +81,11 @@ try{
    await page.waitForFunction(()=>!window.lastEireDiagnostics().driving,{},{timeout:15000});
    console.log('Vehicle entry, acceleration, fuel and exit passed');
   }else assert.fail('Vehicle entry control not visible after fixture positioning');
+  assert.ok(await page.evaluate(()=>window.lastEireTestBuildingEntrance?.()),'No safe building entrance found');
+  await page.locator('#building-entry').click({timeout:20000});
+  await page.waitForFunction(()=>window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
+  await page.screenshot({path:'production-evidence/building-interior.png'});
+  console.log('Building entry and interior activation passed');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
   assert.ok(checkpoint,'Gameplay checkpoint missing');
   const point=JSON.parse(checkpoint);
