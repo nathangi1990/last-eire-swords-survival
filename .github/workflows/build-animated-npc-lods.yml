@@ -1,0 +1,42 @@
+name: Build remaining animated NPC LODs
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: [.github/workflows/build-animated-npc-lods.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NPC_LOD_IDS: male,female,alan_survivorrigged,car_mechanic_or_plumber,scientist
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b --python-exit-code 1 --python scripts/build_npc_lods.py
+      - run: |
+          python - <<'PY'
+          import json,pathlib,struct,hashlib
+          def glb(p):
+              b=pathlib.Path(p).read_bytes()
+              assert b[:4]==b'glTF'
+              return json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
+          rows=json.loads(pathlib.Path('assets/npcs/lod-review/manifest.json').read_text())
+          src={x['id']:x for x in json.loads(pathlib.Path('assets/npcs/animated/manifest.json').read_text())}
+          assert len(rows)==15
+          for r in rows:
+              s=src[r['id']]
+              g=glb(r['path'])
+              assert g.get('skins')
+              assert {a['name'] for a in glb(s['path'])['animations']} <= {a['name'] for a in g.get('animations',[])}
+              assert hashlib.sha256(pathlib.Path(r['path']).read_bytes()).hexdigest()==r['sha256']
+              assert all(r[k]==s[k] for k in ('author','source','license'))
+              assert r['production_approved'] is False
+              print(r['id'],r['target'],r['after'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: animated-npc-lod-review
+          path: assets/npcs/lod-review/
