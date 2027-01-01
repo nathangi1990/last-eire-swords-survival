@@ -26,3 +26,13 @@ jobs:
           name: production-candidate-playable
           path: production-build/
           retention-days: 3
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8000 --directory production-build > /tmp/production-http.log 2>&1 &
+          node tests/production-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-browser-evidence
+          path: production-evidence/
