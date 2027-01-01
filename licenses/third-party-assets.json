@@ -93,6 +93,22 @@
       "license": "CC0-1.0",
       "status": "Included Car Kit 3.1 licence inspected; other vehicle assets not cleared",
       "auditRun": 53180572333
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicles-01.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 notice confirmed; individual non-Kenney members not cleared",
+      "auditRun": 53180894266
+    },
+    {
+      "scope": "assets/vehicles/packs/last-eire-vehicles-02.zip",
+      "document": "License.txt",
+      "creator": "Kenney",
+      "license": "CC0-1.0",
+      "status": "Included Car Kit 3.1 notice confirmed; individual non-Kenney members not cleared",
+      "auditRun": 53180894266
     }
   ]
 }
