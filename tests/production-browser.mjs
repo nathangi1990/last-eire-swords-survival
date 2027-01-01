@@ -38,6 +38,9 @@ try{
   await page.waitForFunction(()=>document.querySelector('#hud')?.hidden===false,{},{timeout:120000});
   if(mobile){await page.locator('[data-key="w"]').tap();}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');}
   console.log('Viewport:',mobile?'mobile landscape':'desktop','elapsed milliseconds:',Date.now()-started);
+  const frameTimes=await page.evaluate(()=>new Promise(resolve=>{const times=[];let last=performance.now();function sample(now){times.push(now-last);last=now;if(times.length>=120)resolve(times.slice(1));else requestAnimationFrame(sample)}requestAnimationFrame(sample)}));
+  const sorted=[...frameTimes].sort((a,b)=>a-b);
+  console.log('Software WebGL frame timing:',JSON.stringify({mobile,samples:sorted.length,meanMs:sorted.reduce((a,b)=>a+b,0)/sorted.length,p95Ms:sorted[Math.floor(sorted.length*.95)]}));
   await page.screenshot({path:'production-evidence/gameplay.png'});
   console.log('Survival mode and movement input smoke test passed');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
