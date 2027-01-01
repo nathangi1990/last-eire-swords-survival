@@ -23,6 +23,7 @@ jobs:
       - run: python scripts/audit_npc_rigs.py > npc-rig-audit.json
       - run: python scripts/audit_asset_provenance.py > provenance-audit.json
       - run: python scripts/audit_animation_compatibility.py > animation-compatibility.json
+      - run: python scripts/validate_animation_samples.py > animation-samples.json
       - run: python scripts/retarget_rotations.py
       - run: python scripts/audit_retarget_skeletons.py > retarget-skeletons.json
       - run: python scripts/audit_archive_licenses.py > archive-license-evidence.json
@@ -48,5 +49,6 @@ jobs:
             npc-rig-audit.json
             provenance-audit.json
             animation-compatibility.json
+            animation-samples.json
             retarget-skeletons.json
             archive-license-evidence.json
