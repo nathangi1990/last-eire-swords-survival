@@ -30,6 +30,7 @@ jobs:
       - run: cat unrigged-geometry.json
       - run: python scripts/retarget_rotations.py
       - run: python scripts/audit_retarget_skeletons.py > retarget-skeletons.json
+      - run: python scripts/audit_archive_members.py > archive-member-audit.json
       - run: python scripts/audit_archive_licenses.py > archive-license-evidence.json
       - name: Summarize evidence and skeleton mappings
         run: |
@@ -57,3 +58,4 @@ jobs:
             unrigged-geometry.json
             retarget-skeletons.json
             archive-license-evidence.json
+            archive-member-audit.json
