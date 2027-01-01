@@ -13,6 +13,9 @@ jobs:
           for f in world-l37a-r204e.js account-r204e.js terrain-engine.js asset-cache-architecture.js src/core/*.js src/cache/*.js src/characters/*.js src/rendering/*.js; do
             node --input-type=module --check < "$f" || exit 1
           done
+      - run: |
+          python -c "import re,pathlib; s=pathlib.Path('previews/characters/npc-inspector.html').read_text(); pathlib.Path('/tmp/npc-inspector.mjs').write_text(re.search(r'<script type=\"module\">(.*?)</script>',s,re.S).group(1))"
+          node --check /tmp/npc-inspector.mjs
       - run: python scripts/prepare_runtime_assets.py > asset-audit.json
       - run: python scripts/audit_legacy_assets.py > legacy-audit.json
       - run: python scripts/audit_repository_layout.py > layout-audit.json
