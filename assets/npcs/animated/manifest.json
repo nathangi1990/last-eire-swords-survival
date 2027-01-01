@@ -69,7 +69,7 @@
     "source": "https://quaternius.com/packs/universalbasecharacters.html",
     "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
     "production_approved": false,
-    "note": "Exact joint-name mapping; rest pose and visual tests pending"
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   },
   {
     "id": "male",
@@ -125,6 +125,6 @@
     "source": "https://quaternius.com/packs/universalbasecharacters.html",
     "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
     "production_approved": false,
-    "note": "Exact joint-name mapping; rest pose and visual tests pending"
+    "note": "Exact or anatomical rotation-only mapping; visual tests pending; retargeted clips omit translation and scale"
   }
 ]
