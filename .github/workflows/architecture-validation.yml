@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/check_asset_licenses.py > license-audit.json
       - run: python scripts/audit_npc_rigs.py > npc-rig-audit.json
       - run: python scripts/audit_asset_provenance.py > provenance-audit.json
+      - run: python scripts/audit_animation_compatibility.py > animation-compatibility.json
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-audits
@@ -32,3 +33,4 @@ jobs:
             license-audit.json
             npc-rig-audit.json
             provenance-audit.json
+            animation-compatibility.json
