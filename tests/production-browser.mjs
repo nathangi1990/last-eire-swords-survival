@@ -50,6 +50,19 @@ try{
   console.log('Software WebGL frame timing:',JSON.stringify({mobile,samples:sorted.length,meanMs:sorted.reduce((a,b)=>a+b,0)/sorted.length,p95Ms:sorted[Math.floor(sorted.length*.95)]}));
   await page.screenshot({path:'production-evidence/gameplay.png'});
   console.log('Survival mode and movement input smoke test passed');
+  const beforeFire=await page.evaluate(()=>window.lastEireDiagnostics());
+  const fire=page.locator('#fire');
+  const bounds=await fire.boundingBox();
+  assert.ok(bounds,'Fire control missing');
+  await page.mouse.move(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+  await page.mouse.down();
+  try{await page.waitForFunction(a=>window.lastEireDiagnostics().ammo<a,beforeFire.ammo,{timeout:15000});}finally{await page.mouse.up();}
+  const afterFire=await page.evaluate(()=>window.lastEireDiagnostics());
+  await page.getByRole('button',{name:'Reload',exact:true}).click();
+  await page.waitForFunction(a=>window.lastEireDiagnostics().ammo>a,afterFire.ammo,{timeout:20000});
+  const afterReload=await page.evaluate(()=>window.lastEireDiagnostics());
+  assert.ok(afterReload.reserve<afterFire.reserve,'Reload must consume reserve ammunition');
+  console.log('Weapon fire and reload passed');
   const checkpoint=await page.evaluate(()=>{window.lastEireSaveCheckpoint();return window.lastEireStorage.getItem('last-eire-checkpoint')});
   assert.ok(checkpoint,'Gameplay checkpoint missing');
   const point=JSON.parse(checkpoint);
