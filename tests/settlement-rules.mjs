@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../world-l37a-r204e.js',import.meta.url),'utf8');
-const names=['propertyCondition','propertyDefenseLevel','propertyWorkers','propertyWorkerLimit','propertyOutput','propertyProduction','moraleEfficiency','settlementDemand','vehicleOverlap','vehicleCondition','enginePerformance','damageEngine','vehicleProtectionBreached'];
+const names=['propertyCondition','propertyDefenseLevel','propertyWorkers','propertyWorkerLimit','propertyOutput','propertyProduction','moraleEfficiency','settlementDemand','vehicleOverlap','vehicleCondition','enginePerformance','damageEngine','vehicleProtectionBreached','changePropertyWorkers'];
 // Extract the existing pure rules, not a second implementation.
 function extract(name){
  const start=source.indexOf('function '+name+'(');
@@ -10,7 +10,7 @@ function extract(name){
  const end=source.indexOf('function ',start+9);
  return source.slice(start,end<0?undefined:end).trim();
 }
-const context=vm.createContext({settlement:{people:0,dogs:0,morale:60},properties:{},toast:()=>{}});
+const context=vm.createContext({settlement:{people:0,dogs:0,morale:60},properties:{},toast:()=>{},assigned:()=>0,gameStorage:{setItem:()=>{}},refreshSettlement:()=>{},propertyListButton:{onclick:()=>{}}});
 for(const name of names)vm.runInContext(extract(name),context);
 const run=code=>JSON.parse(JSON.stringify(vm.runInContext(code,context)));
 assert.equal(run('propertyCondition({condition:-10})'),0);
@@ -41,3 +41,13 @@ assert.equal(run('vehicleProtectionBreached(car)'),false);
 assert.equal(run('vehicleCondition(car).leftWindow=0;vehicleProtectionBreached(car)'),false);
 assert.equal(run('vehicleCondition(car).leftDoor=0;vehicleProtectionBreached(car)'),true);
 console.log('Vehicle geometry, engine damage and protection checks passed (11 assertions)');
+
+run("settlement.people=3;properties={a:{beds:2,workers:0}};changePropertyWorkers('a',1);0");
+assert.equal(run('properties.a.workers'),1);
+run("changePropertyWorkers('a',1);changePropertyWorkers('a',1);0");
+assert.equal(run('properties.a.workers'),2);
+run("changePropertyWorkers('a',-1);changePropertyWorkers('a',-1);changePropertyWorkers('a',-1);0");
+assert.equal(run('properties.a.workers'),0);
+run("settlement.people=0;changePropertyWorkers('a',1);0");
+assert.equal(run('properties.a.workers'),0);
+console.log('Resident assignment capacity and population guards passed (4 assertions)');
