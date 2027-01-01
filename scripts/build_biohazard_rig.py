@@ -30,8 +30,30 @@ for p in pts:
  js.append(tuple(i for d,i in ranked));ws.append(tuple(w/total for w in weights))
 prim['attributes']['JOINTS_0']=add(js,'4H','VEC4',5123);prim['attributes']['WEIGHTS_0']=add(ws,'4f','VEC4',5126)
 node['skin']=len(g.setdefault('skins',[]));g['skins'].append({'joints':list(range(base,base+len(bones))),'skeleton':base,'inverseBindMatrices':add(ib,'16f','MAT4',5126)})
+# Procedural in-place review clips in mesh-local Z-up coordinates.
+g['animations']=[]
+for name,period,amplitude in [('Idle_Loop',3.0,.035),('Walk_Loop',1.1,.42),('Jog_Fwd_Loop',.7,.75)]:
+ times=[(period*i/16,) for i in range(17)]
+ ti=add(times,'f','SCALAR',5126);g['accessors'][ti].update(min=[0],max=[period])
+ clip={'name':name,'channels':[],'samplers':[]}
+ for k,(bone,parent,pivot) in enumerate(bones):
+  if not bone.startswith(('upperarm','lowerarm','thigh','calf','spine')):continue
+  phase=math.pi if bone.endswith('_r') else 0
+  samples=[]
+  for i in range(17):
+   wave=math.sin(2*math.pi*i/16+phase)
+   angle=amplitude*wave
+   if bone.startswith('upperarm'):angle=-angle*.65
+   if bone.startswith('lowerarm'):angle=abs(angle)*.35
+   if bone.startswith('calf'):angle=abs(angle)*.7
+   if bone=='spine':angle*=.12
+   samples.append((math.sin(angle/2),0,0,math.cos(angle/2)))
+  ai=add(samples,'4f','VEC4',5126)
+  clip['channels'].append({'sampler':len(clip['samplers']),'target':{'node':base+k,'path':'rotation'}})
+  clip['samplers'].append({'input':ti,'output':ai,'interpolation':'LINEAR'})
+ g['animations'].append(clip)
 while len(b)%4:b.append(0)
 g['buffers'][0]['byteLength']=len(b);j=json.dumps(g,separators=(',',':')).encode();j+=b' '*((-len(j))%4)
 out=struct.pack('<4sII',b'glTF',2,28+len(j)+len(b))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(b),b'BIN\0')+b
 p=root/'assets/npcs/rigged-review/biohazard_survivor.glb';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(out)
-(p.parent/'manifest.json').write_text(json.dumps({'id':m['id'],'path':str(p.relative_to(root)),'sha256':hashlib.sha256(out).hexdigest(),'license':m['license'],'author':m['author'],'source':m['source'],'joints':len(bones),'production_approved':False,'note':'Estimated landmarks and distance weights; visual review required'},indent=2))
+(p.parent/'manifest.json').write_text(json.dumps({'id':m['id'],'path':str(p.relative_to(root)),'sha256':hashlib.sha256(out).hexdigest(),'license':m['license'],'author':m['author'],'source':m['source'],'joints':len(bones),'clips':[a['name'] for a in g['animations']],'production_approved':False,'note':'Estimated landmarks and distance weights; visual review required'},indent=2))
