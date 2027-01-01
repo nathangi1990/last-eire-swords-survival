@@ -2,6 +2,9 @@ import pathlib,json,subprocess,hashlib
 root=pathlib.Path(__file__).resolve().parents[1]
 manifest=json.loads((root/'assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())
 known={m['path']:m for m in manifest['models']}
+registry=json.loads((root/'licenses/third-party-assets.json').read_text())
+for item in registry.get('publisherChecks',[]):
+ if item.get('localPath'):known[item['localPath']]=item
 ext={'.glb','.gltf','.fbx','.obj','.zip','.png','.jpg','.jpeg','.webp','.ogg','.mp3','.wav','.bin','.gz'}
 rows=[]
 for name in filter(None,subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')):
