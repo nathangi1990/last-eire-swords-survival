@@ -7,7 +7,9 @@ def triangles(meshes):
  return sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in meshes)
 for m in models:
  if m['id'] not in os.environ.get('NPC_LOD_IDS','builder,0259').split(','):continue
- source=root/('assets/npcs/animated/workers/builder.glb' if m['id']=='builder' else m['path'])
+ animated=root/'assets/npcs/animated/manifest.json'
+ candidates=json.loads(animated.read_text()) if animated.exists() else []
+ source=root/next((x['path'] for x in candidates if x['id']==m['id'] and x.get('path')),m['path'])
  for target in (15000,5000,1500):
   bpy.ops.wm.read_factory_settings(use_empty=True)
   bpy.ops.import_scene.gltf(filepath=str(source))
