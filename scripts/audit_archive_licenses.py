@@ -17,7 +17,13 @@ def inspect(z,path,depth=0):
      with zipfile.ZipFile(io.BytesIO(z.read(i))) as nested:inspect(nested,path+'!'+i.filename,depth+1)
     except zipfile.BadZipFile:rows.append({**row,'status':'invalid nested archive'})
    else:rows.append({**row,'status':'nested inspection limit reached'})
-for p in sorted((root/'assets').rglob('*.zip')):
+seen={}
+for p in sorted(root.rglob('*.zip')):
+ if '.git' in p.parts:continue
+ digest=hashlib.sha256(p.read_bytes()).hexdigest()
+ if digest in seen:
+  rows.append({'archive':str(p.relative_to(root)),'status':'identical archive','same_as':seen[digest],'sha256':digest});continue
+ seen[digest]=str(p.relative_to(root))
  try:
   with zipfile.ZipFile(p) as z:inspect(z,str(p.relative_to(root)))
  except zipfile.BadZipFile:rows.append({'archive':str(p.relative_to(root)),'status':'invalid archive'})
