@@ -1,0 +1,20 @@
+name: Build NPC LOD candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture-restructure]
+    paths: [scripts/build_npc_lods.py, .github/workflows/build-npc-lods.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: blender -b --python-exit-code 1 --python scripts/build_npc_lods.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-lod-review
+          path: assets/npcs/lod-review/
