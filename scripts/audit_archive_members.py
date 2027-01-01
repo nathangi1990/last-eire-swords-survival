@@ -26,4 +26,5 @@ for p in sorted((root/'assets').rglob('*.zip')):
  try:
   with zipfile.ZipFile(p) as z:inspect(z,str(p.relative_to(root)))
  except zipfile.BadZipFile:pass
-print(json.dumps({'members':rows,'remainingReadBudget':budget,'note':'Embedded metadata is evidence only; no automatic licence approval.'},indent=2))
+from collections import Counter
+print(json.dumps({'countsByExtension':dict(Counter(pathlib.PurePosixPath(r['member']).suffix.lower() for r in rows)),'membersWithEmbeddedMetadata':sum(bool(r.get('embeddedAsset')) for r in rows),'membersWithChecksum':sum('sha256' in r for r in rows),'members':rows,'remainingReadBudget':budget,'note':'Embedded metadata is evidence only; no automatic licence approval.'},indent=2))
