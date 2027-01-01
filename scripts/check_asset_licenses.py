@@ -25,4 +25,16 @@ for model in manifest['models']:
  if hashlib.sha256(p.read_bytes()).hexdigest()!=model['sha256']:sys.exit('NPC source hash mismatch: '+model['id'])
  if not all(model.get(k) for k in ('author','source','license')):sys.exit('Missing attribution: '+model['id'])
  verified.append(model['id'])
-print(json.dumps({'restricted_paths_found':found,'archives_checked':archives,'npc_hashes_verified':verified,'npc_not_extracted':missing,'pending_categories':registry['pendingCategories'],'status':'provisional; filename checks only, not legal clearance'},indent=2))
+derivatives=[]
+dp=root/'assets/npcs/animated/manifest.json'
+if dp.exists():
+ originals={m['id']:m for m in manifest['models']}
+ for d in json.loads(dp.read_text()):
+  if not d.get('path'):continue
+  original=originals[d['id']]
+  p=root/d['path']
+  assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==d['sha256'], 'Derivative hash mismatch'
+  assert all(d.get(k)==original.get(k) for k in ('license','author','source')), 'Derivative attribution mismatch'
+  assert d.get('production_approved') is False, 'Review candidate unexpectedly approved'
+  derivatives.append(d['id'])
+print(json.dumps({'derivative_attribution_verified':derivatives,'restricted_paths_found':found,'archives_checked':archives,'npc_hashes_verified':verified,'npc_not_extracted':missing,'pending_categories':registry['pendingCategories'],'status':'provisional; filename checks only, not legal clearance'},indent=2))
