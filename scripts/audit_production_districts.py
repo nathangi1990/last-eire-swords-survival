@@ -15,4 +15,7 @@ for d in districts:
  else: row['dependency']='live map or existing cache'
  rows.append(row)
 print(json.dumps(rows,indent=2))
-assert all(r['bundled'] for r in rows if r['district'] in ('ridge','manor'))
+assert all(r['bundled'] and r['details'] and r['water'] for r in rows),rows
+for r in rows:
+ for p in (root/'assets/geodata/details'/f"{r['district']}.json",root/'assets/maps'/f"{r['district']}-water.json"):
+  d=json.loads(p.read_text());assert isinstance(d.get('elements'),list) and not d.get('remark'),str(p)
