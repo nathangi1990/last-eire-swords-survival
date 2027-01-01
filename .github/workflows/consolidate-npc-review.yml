@@ -36,6 +36,12 @@ jobs:
           run-id: 53178445552
           name: biohazard-rig-review
           path: assets/npcs/rigged-review
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53180202115
+          name: rigged-survivor-review
+          path: assets/npcs/rigged-lod-review
       - run: |
           python - <<'PY'
           import json,pathlib,shutil,hashlib
@@ -48,6 +54,9 @@ jobs:
                   assert not r['production_approved']
                   shutil.copy2(p,dest/p.name)
                   rows.append(r)
+          for r in json.loads(pathlib.Path('assets/npcs/rigged-lod-review/manifest.json').read_text()):
+              assert hashlib.sha256(pathlib.Path(r['path']).read_bytes()).hexdigest()==r['sha256']
+              assert not r['production_approved']
           assert len(rows)==27 and len({r['path'] for r in rows})==27
           (dest/'manifest.json').write_text(json.dumps(rows,indent=2))
           PY
