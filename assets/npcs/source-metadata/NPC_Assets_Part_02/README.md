@@ -1,0 +1,3 @@
+# Last Éire NPC assets V1
+
+Staging only. All models disabled by default. Preserve existing NPC logic and collision capsules; attach visuals after rig, scale, texture, clothing, animation and browser checks. Do not load all assets at startup. No geometry or texture changes made. Extract into repository root after verifying creator rights and credits. Large or unrigged assets are source candidates, not runtime-ready.

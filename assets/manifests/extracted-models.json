@@ -1,0 +1,149 @@
+[
+  {
+    "path": "assets/npcs/civilians/female.glb",
+    "bytes": 12178940,
+    "sha256": "234776fe8e9a939642f80120153ae4c7287ae7f43ed15bc14a23bde3db79a184",
+    "source": "assets/npcs/packs/NPC_Assets_Part_01.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/specialists/scientist.glb",
+    "bytes": 3388540,
+    "sha256": "19c7207da477055f4e8cd4f1ef8f9163f007e52ac3b93046448da7c9155119dc",
+    "source": "assets/npcs/packs/NPC_Assets_Part_01.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/workers/builder.glb",
+    "bytes": 3386704,
+    "sha256": "afc64e08ccf252ba5a2848c081dab3f17f15d05c653a52a09397034407edce0a",
+    "source": "assets/npcs/packs/NPC_Assets_Part_01.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/traders/cardboard_backpack_survivor.glb",
+    "bytes": 11835768,
+    "sha256": "ffc7c33653dd85c3aab3706e2d717dba040c393043af48fa32ff88608f0d5aa2",
+    "source": "assets/npcs/packs/NPC_Assets_Part_02.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/survivors/alan_survivorrigged.glb",
+    "bytes": 3792592,
+    "sha256": "96272826b66fb320f2abb01658bd431c6f4c9b455602ea607153c50601bee84c",
+    "source": "assets/npcs/packs/NPC_Assets_Part_02.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/workers/car_mechanic_or_plumber.glb",
+    "bytes": 2786032,
+    "sha256": "005c3ee06dcdc45d738d5f051a587a095103b03ff6d17d6145a912a6f4e54e98",
+    "source": "assets/npcs/packs/NPC_Assets_Part_02.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/survivors/biohazard_survivor.glb",
+    "bytes": 119340,
+    "sha256": "3338d39cae9b297432ac98b006274a3d7e10007cd5b4377855c31a968a440638",
+    "source": "assets/npcs/packs/NPC_Assets_Part_02.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/civilians/male.glb",
+    "bytes": 11580452,
+    "sha256": "44fa0157c61ac8cba1fac4174674dbd8b21a6d4ae8e64613be26be0a0e62c7c3",
+    "source": "assets/npcs/packs/NPC_Assets_Part_03.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/survivors/female_survivor_in_a_post-apocalyptic_setting.glb",
+    "bytes": 5925856,
+    "sha256": "0891ae4a5ccb525408771896318fe4762f3945acaa5b28d25b039a7757725294",
+    "source": "assets/npcs/packs/NPC_Assets_Part_03.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/npcs/unclassified/0259.glb",
+    "bytes": 1928380,
+    "sha256": "dfd4cb9fa65dda34f89a4d304d7ab53f29932f1d64dee16b9d3414adc4e3c375",
+    "source": "assets/npcs/packs/NPC_Assets_Part_03.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-bloated.glb",
+    "bytes": 3435880,
+    "sha256": "97eb9f7d02547481e578e366f01da3536271f6df71ca515128fbd46d672f46bf",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-nurse.glb",
+    "bytes": 3883856,
+    "sha256": "2e804142f08970d58e13ff62d97ca0dd3a40ba9f4f44a0c4a52a323cd5bda9fb",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-brute.glb",
+    "bytes": 3170072,
+    "sha256": "f1a9603a94ec312c3dec20040072367740fd0eff9759871fc7bdfda0d285e85e",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-runner.glb",
+    "bytes": 3751636,
+    "sha256": "c15d32e0dc927d1c7f8735ed93237e082fd0c5eddc821e6c6e9bb8fba71e02e9",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-crawler.glb",
+    "bytes": 3450568,
+    "sha256": "d7a89118ca9e2be43805d1c2d210800ebcbe4516b96d5caf6e397d9112520723",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-soldier.glb",
+    "bytes": 3567460,
+    "sha256": "3b462deb7e33066b29ea6aeffb0c8c3f0dbc8f9886b8e2c59f5f343ba76d1d8d",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-prisoner.glb",
+    "bytes": 3237068,
+    "sha256": "cf58f6ec538707db4dc99ec5eb8bcb1dd1454810041d017d6da83f1f00e57f29",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-woman.glb",
+    "bytes": 3683828,
+    "sha256": "cc6df718b3a4e9d796a797ea3dde448e73e5fca8a236a160265a481a9cd0b639",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-worker.glb",
+    "bytes": 4063348,
+    "sha256": "396a964842d94ee08ce979079eb5d67ea73fd54fbfca52663dd39e41badf676e",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-office-worker.glb",
+    "bytes": 3702196,
+    "sha256": "101a54a6673e983445f882f236992e74d06bda41f822ffba1a4e1bb4cdb69efc",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  },
+  {
+    "path": "assets/characters/zombies/vinish/zombie-walker.glb",
+    "bytes": 3792084,
+    "sha256": "caa8c17bb4a3188e46854304d935e64bb353b90a16732c01541b227f8601382e",
+    "source": "assets/characters/zombies/packs/last-eire-animated-zombies.zip",
+    "enabled": false
+  }
+]
