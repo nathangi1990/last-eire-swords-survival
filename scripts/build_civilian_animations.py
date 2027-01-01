@@ -62,7 +62,7 @@ for m in manifest['models']:
   try:
    if len(aliases)<20:raise ValueError('insufficient anatomical mapping')
    for a in src['animations']:
-    if a.get('name') not in ('Idle_Loop','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop','Fixing_Kneeling','Idle_Talking_Loop'):continue
+    if a.get('name') not in ('Idle_Loop','Walk_Loop','Jog_Fwd_Loop','Sprint_Loop','Fixing_Kneeling','Idle_Talking_Loop','Pistol_Idle_Loop','Pistol_Shoot','Pistol_Reload','Punch_Jab','Punch_Cross','Hit_Chest','Death01'):continue
     q={'name':a['name'],'channels':[],'samplers':[]}
     for c in a['channels']:
      t=c['target'];si=t['node'];ti=aliases.get(si);sam=a['samplers'][c['sampler']]
