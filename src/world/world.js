@@ -1315,7 +1315,23 @@ async function castleGravel(){try{const f=await loadArchive(assetURL('environmen
 castleGravel();
 function clearCastleDetail(){castleWalks.length=castleStairs.length=castleFence.length=0;castleDetail.traverse(o=>o.geometry?.dispose());castleDetail.clear();castleDetail.removeFromParent()}
 function castleLine(a,b,w,h,y,m,g=castleDetail){const l=Math.hypot(b[0]-a[0],b[1]-a[1]);const o=box(l,h,w,m,g,(a[0]+b[0])/2,y,(a[1]+b[1])/2);o.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);return o}
-function castleRealism(xy,wallPts){world.add(castleDetail);const parkStart=new Set(castleDetail.children);castlePark(xy);const park=new T.Group();park.userData.terrainPark=true;for(const o of [...castleDetail.children])if(!parkStart.has(o))park.add(o);castleDetail.add(park);const g=xy({lat:53.45945,lon:-6.22019});for(const side of [-1,1]){const x=g[0]+side*7,z=g[1]+3;box(10,.04,5,gravelMat,castleDetail,x,.07,z);const a=[x-5,z+2.5],b=[x+5,z+2.5];castleFence.push([a,b]);castleLine(a,b,.35,.28,.14,castleFloorMat);for(let k=0;k<=10;k+=.22)box(.045,1.35,.045,railMat,castleDetail,a[0]+k,.95,a[1]);for(const y of [.48,1.5])castleLine(a,b,.07,.07,y,railMat)}for(let i=0;i<3;i++){const x=g[0]+5+i*2;box(.07,6,.07,silverRail,castleDetail,x,3,g[1]+2)}
+function castleRealism(xy,wallPts){world.add(castleDetail);const parkStart=new Set(castleDetail.children);castlePark(xy);const park=new T.Group();park.userData.terrainPark=true;for(const o of [...castleDetail.children])if(!parkStart.has(o))park.add(o);castleDetail.add(park);// Bridge Street approach: keep the mapped arch and align the entrance corridor to the incoming footpath.
+const g=xy({lat:53.45945,lon:-6.22019}),frontZ=g[1]+5.5;
+const crossings=roadSegments.filter(([x,z,u,v,w])=>w<=2.5&&Math.abs(v-z)>.1&&(z-frontZ)*(v-frontZ)<=0).map(([x,z,u,v,w])=>({x:x+(u-x)*(frontZ-z)/(v-z),w})).filter(p=>Math.abs(p.x-g[0])<=9).sort((a,b)=>Math.abs(a.x-g[0])-Math.abs(b.x-g[0]));
+const mouth=[crossings[0]?.x??g[0],frontZ],arch=[g[0],g[1]-3],half=1.65;
+const approach=(a,b,w,material,y=.085)=>{const o=castleLine(a,b,w,.035,y,material);o.castShadow=false;return o};
+approach(mouth,arch,3.3,gravelMat);approach([mouth[0]-4,frontZ+.55],[mouth[0]+4,frontZ+.55],1.1,castleFloorMat,.09);
+const leftA=[mouth[0]-half,frontZ],leftB=[arch[0]-half,arch[1]],rightA=[mouth[0]+half,frontZ],rightB=[arch[0]+half,arch[1]];
+const stoneWall=(a,b)=>{castleFence.push([a,b]);castleLine(a,b,.48,.85,.425,castleMaterials.medieval_wall_02);castleLine(a,b,.53,.12,.87,castleMaterials.castle_wall_slates)};
+stoneWall([g[0]-12,frontZ],leftA);stoneWall(leftA,leftB);
+const railing=(a,b)=>{castleFence.push([a,b]);castleLine(a,b,.32,.22,.11,castleFloorMat);const l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let k=0;k<=l;k+=.23)box(.045,1.15,.045,railMat,castleDetail,a[0]+(b[0]-a[0])*k/l,.795,a[1]+(b[1]-a[1])*k/l);for(const y of [.42,1.32])castleLine(a,b,.065,.065,y,railMat)};
+railing(rightA,[g[0]+12,frontZ]);railing(rightA,rightB);
+box(8,.035,5,gravelMat,castleDetail,g[0]+7,.065,g[1]+2);
+const planterMat=castleFloorMat,soil=castleLawnMat;
+for(const [x,z] of [[mouth[0]+3.2,frontZ+1.5],[mouth[0]+6,frontZ+1.5]]){box(1.6,.48,.8,planterMat,castleDetail,x,.24,z);box(1.45,.05,.65,soil,castleDetail,x,.49,z);castleFence.push([[x-.8,z],[x+.8,z]]);for(let i=0;i<5;i++){const o=mesh(new T.IcosahedronGeometry(.23,0),soil,castleDetail,x-.55+i*.27,.66,z);o.scale.y=.8}}
+const ix=mouth[0]+3.1,iz=frontZ-.9;for(const dx of [-.35,.35])box(.065,1,.065,silverRail,castleDetail,ix+dx,.5,iz);const info=box(1.05,.08,.65,castleWood,castleDetail,ix,1.02,iz);info.rotation.x=-.3;
+const sx=mouth[0]-2.8,sz=frontZ-.9;box(.09,2.1,.09,railMat,castleDetail,sx,1.05,sz);box(.85,.22,.09,castleWood,castleDetail,sx+.35,1.85,sz);box(.45,.55,.3,silverRail,castleDetail,mouth[0]-3.2,.275,frontZ+.4);
+
 const route=[{lat:53.45951,lon:-6.22076},{lat:53.45985,lon:-6.22069},{lat:53.46018,lon:-6.22019},{lat:53.46018,lon:-6.22008},{lat:53.46003,lon:-6.21952},{lat:53.45983,lon:-6.21957},{lat:53.45961,lon:-6.21965}].map(xy),centre=xy({lat:53.45983,lon:-6.22013});
 const H=5.86,W=2.2,stone=castleMaterials.medieval_wall_02;
 // Connect the outer deck edge to the actual mapped stone footprint.
