@@ -90,6 +90,18 @@ try{
   assert.ok(persisted,'Checkpoint was not persisted');
   assert.equal(JSON.parse(persisted).area,point.area);
   console.log('Gameplay checkpoint persisted across reload');
+  await page.getByRole('button',{name:/Slot 1 · Continue/}).click();
+  await page.waitForFunction(()=>document.querySelector('#gateway')?.hidden===true,{},{timeout:180000});
+  const manor=page.locator('[data-district="manor"]');
+  await manor.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+  await manor.click({timeout:60000});
+  await page.waitForFunction(()=>{const s=window.lastEireDiagnostics?.();return s?.area==='manor'&&s.ready&&!s.mapLoading&&!s.demo},{},{timeout:180000});
+  await page.locator('#play').click();
+  await page.waitForFunction(()=>window.lastEireDiagnostics()?.playing&&document.querySelector('#hud')?.hidden===false,{},{timeout:120000});
+  const named=await page.evaluate(()=>window.lastEireDiagnostics().namedSurvivors);
+  for(const id of ['jed','lilo','john'])assert.ok(named.some(n=>n.id===id),'Missing Manor survivor '+id);
+  console.log('Manor named survivor spawn records passed',named);
+  await page.screenshot({path:'production-evidence/manor-survivors.png'});
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(missing.length,0,missing.join('\n'));
   console.log('Guest account, new local save and engine startup passed');
