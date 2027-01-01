@@ -30,7 +30,9 @@ jobs:
           mkdir -p production-build
           cp index.html game-l37a-r204e.html world-l37a-r204e.js account-r204e.js terrain-engine.js adaptive-terrain*.js asset-cache-architecture.js survival.html credits.html THIRD_PARTY_NOTICES.md production-build/
           cp -r assets src licenses production-build/
-          rm -rf production-build/assets/npcs/packs production-build/assets/characters/player/models/source production-build/assets/npcs/review
+          rm -rf production-build/assets/npcs production-build/assets/characters/player/models/source
+          test ! -d production-build/assets/npcs
+          grep -F 'const approved=new Map();' src/characters/npc-templates.js
           printf '%s\n' 'Last Eire production candidate - experimental' 'Extract all files, then run python -m http.server 8000 in this directory.' 'PC: http://localhost:8000' 'Phone on same Wi-Fi: http://PC-LAN-IP:8000' 'Use guest mode; cloud backend is shared with production.' > production-build/TESTING.txt
           du -sb production-build
       - uses: actions/upload-artifact@v4
