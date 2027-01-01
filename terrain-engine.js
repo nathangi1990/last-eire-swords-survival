@@ -1,8 +1,9 @@
+const terrainBuffers=new Map(),terrainPending=new Map();let terrainBytes=0;const TERRAIN_LIMIT=24*1024*1024;
 const ROOT='./assets/geodata/terrain/';
 export async function loadTerrain(area){
  const get=async f=>{const r=await fetch(ROOT+f);if(!r.ok)throw Error(f+' '+r.status);return r};
  const [manifest,fallback]=await Promise.all(['manifest.json','fallback-manifest.json'].map(async f=>(await get(f)).json()));
- async function read(t,file){const r=await get(file),buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(buf.byteLength!==t.width*t.height*2)throw Error('Invalid terrain tile '+file);return {...t,data:new DataView(buf)}}
+ async function read(t,file){let buf;if(terrainBuffers.has(file)){buf=terrainBuffers.get(file);terrainBuffers.delete(file);terrainBuffers.set(file,buf)}else{if(!terrainPending.has(file)){const task=(async()=>{const r=await get(file),b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(b.byteLength!==t.width*t.height*2)throw Error('Invalid terrain tile '+file);if(b.byteLength<=TERRAIN_LIMIT){while(terrainBytes+b.byteLength>TERRAIN_LIMIT){const key=terrainBuffers.keys().next().value;terrainBytes-=terrainBuffers.get(key).byteLength;terrainBuffers.delete(key)}terrainBuffers.set(file,b);terrainBytes+=b.byteLength}return b})().finally(()=>terrainPending.delete(file));terrainPending.set(file,task)}buf=await terrainPending.get(file)}if(buf.byteLength!==t.width*t.height*2)throw Error('Invalid terrain tile '+file);return {...t,data:new DataView(buf)}}
  const base=await read(fallback,fallback.file);
  const bounds=[area.lon-area.span*1.6,area.lat-area.span,area.lon+area.span*1.6,area.lat+area.span];
  const tiles=await Promise.all(manifest.tiles.filter(t=>t.bounds[0]<bounds[2]&&t.bounds[2]>bounds[0]&&t.bounds[1]<bounds[3]&&t.bounds[3]>bounds[1]).map(t=>read(t,t.ground.file)));
