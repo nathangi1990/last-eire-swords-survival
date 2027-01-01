@@ -39,7 +39,10 @@ try{
   const initial=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(initial.playing&&!initial.demo&&initial.enemies>0,'Expected real survival scene with enemies');
   if(mobile){await page.locator('[data-key="w"]').tap();}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');}
-  console.log('Runtime diagnostics:',await page.evaluate(()=>window.lastEireDiagnostics()));
+  const afterMove=await page.evaluate(()=>window.lastEireDiagnostics());
+  assert.ok(afterMove.position&&Number.isFinite(afterMove.position.x)&&Number.isFinite(afterMove.position.z));
+  console.log('Runtime diagnostics:',afterMove);
+  console.log('Movement displacement:',Math.hypot(afterMove.position.x-initial.position.x,afterMove.position.z-initial.position.z));
   console.log('Viewport:',mobile?'mobile landscape':'desktop','elapsed milliseconds:',Date.now()-started);
   const frameTimes=await page.evaluate(()=>new Promise(resolve=>{const times=[];let last=performance.now();function sample(now){times.push(now-last);last=now;if(times.length>=120)resolve(times.slice(1));else requestAnimationFrame(sample)}requestAnimationFrame(sample)}));
   const sorted=[...frameTimes].sort((a,b)=>a-b);
