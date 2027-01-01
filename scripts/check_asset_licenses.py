@@ -1,4 +1,4 @@
-import pathlib,json,sys,subprocess,zipfile
+import pathlib,json,sys,subprocess,zipfile,hashlib
 root=pathlib.Path(__file__).resolve().parents[1]
 registry=json.loads((root/'licenses/third-party-assets.json').read_text())
 blocked={x.lower() for x in registry['restricted']} | {'apocalyptic_survivor.glb','henry_-_mercenary_soldier_tomb_survivors.glb'}
@@ -16,4 +16,13 @@ for name in filter(None,paths):
 if found:sys.exit('Restricted assets found: '+', '.join(found))
 assert (root/'THIRD_PARTY_NOTICES.md').is_file()
 assert (root/registry['npcCredits']).is_file()
-print(json.dumps({'restricted_paths_found':found,'archives_checked':archives,'pending_categories':registry['pendingCategories'],'status':'provisional; filename checks only, not legal clearance'},indent=2))
+manifest=json.loads((root/'assets/npcs/source-metadata/NPC_Assets_Part_02/npc-manifest.json').read_text())
+verified=[];missing=[]
+for model in manifest['models']:
+ p=root/model['path']
+ if not p.exists():
+  missing.append(model['id']);continue
+ if hashlib.sha256(p.read_bytes()).hexdigest()!=model['sha256']:sys.exit('NPC source hash mismatch: '+model['id'])
+ if not all(model.get(k) for k in ('author','source','license')):sys.exit('Missing attribution: '+model['id'])
+ verified.append(model['id'])
+print(json.dumps({'restricted_paths_found':found,'archives_checked':archives,'npc_hashes_verified':verified,'npc_not_extracted':missing,'pending_categories':registry['pendingCategories'],'status':'provisional; filename checks only, not legal clearance'},indent=2))
