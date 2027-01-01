@@ -117,6 +117,28 @@ try{
   assert.equal(story.tracked,'jed');
   console.log('Jed profile, test dialogue, mission acceptance and briefing persistence passed');
   await page.screenshot({path:'production-evidence/jed-mission.png'});
+  for(const [id,name,title] of [['john','John Crossan','Bring Dad Home'],['niall','Niall Fagan','Powering the Future'],['joe','Joe Walsh','Recover the stolen tools'],['eoin','Eoin Martin','Reclaim Fingallians']]){
+   await panel.getByRole('button',{name:'Back to directory'}).click();
+   await panel.locator('[data-npc-profile="'+id+'"]').click();
+   assert.ok(await panel.getByRole('heading',{name,exact:true}).isVisible());
+   await panel.getByRole('button',{name:'Back to directory'}).click();
+   await panel.locator('[data-npc-dialogue="'+id+'"]').click();
+   await panel.getByRole('button',{name:'Accept: '+title,exact:true}).click();
+   await panel.getByRole('button',{name:'Record mission briefing',exact:true}).click();
+   const saved=await page.evaluate(()=>JSON.parse(window.lastEireStorage.getItem('last-eire-story-log')));
+   assert.equal(saved.log[id].stage,'briefed');
+   assert.equal(saved.tracked,id);
+   console.log('Mission briefing passed:',id);
+  }
+  await panel.getByRole('button',{name:'Back to directory'}).click();
+  await panel.getByRole('button',{name:'Close',exact:true}).click();
+  await page.locator('#exit').click();
+  await page.getByRole('button',{name:'Save and return to account menu'}).click();
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
+  const persistedStory=await page.evaluate(()=>JSON.parse(JSON.parse(localStorage.getItem('le-r190-guest-slot-1')).data['last-eire-story-log']));
+  for(const id of ['jed','john','niall','joe','eoin'])assert.equal(persistedStory.log[id].stage,'briefed');
+  console.log('All five mission briefings persisted across account reload');
+
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(missing.length,0,missing.join('\n'));
   console.log('Guest account, new local save and engine startup passed');
