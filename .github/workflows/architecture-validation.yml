@@ -15,9 +15,11 @@ jobs:
           done
       - run: python scripts/prepare_runtime_assets.py > asset-audit.json
       - run: python scripts/audit_legacy_assets.py > legacy-audit.json
+      - run: python scripts/audit_repository_layout.py > layout-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-audits
           path: |
             asset-audit.json
             legacy-audit.json
+            layout-audit.json
