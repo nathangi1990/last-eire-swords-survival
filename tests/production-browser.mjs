@@ -90,6 +90,13 @@ try{
   const interior=await page.evaluate(()=>window.lastEireDiagnostics());
   assert.ok(Number.isInteger(interior.interiorEnemies)&&interior.interiorEnemies>=0);
   assert.ok(!interior.upperFloor,'Expected ground floor at entry');
+  if(interior.propertyClaimEligible&&interior.propertyClaimCost!==null&&interior.settlementResources.materials>=interior.propertyClaimCost){
+   await page.locator('#property-interaction').click({timeout:20000});
+   const claimed=await page.evaluate(()=>window.lastEireDiagnostics());
+   assert.equal(claimed.ownedProperties,interior.ownedProperties+1);
+   assert.equal(claimed.settlementResources.materials,interior.settlementResources.materials-interior.propertyClaimCost);
+   console.log('Property ownership and material transaction passed');
+  }else console.log('Property claim not exercised: requires cleared interior and sufficient materials');
   assert.ok(await page.evaluate(()=>window.lastEireTestBuildingExitPosition?.()),'No safe exterior position');
   await page.waitForFunction(()=>!window.lastEireDiagnostics().insideBuilding,{},{timeout:20000});
   console.log('Interior cleanup after exterior positioning passed');
