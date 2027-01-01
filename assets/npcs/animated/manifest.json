@@ -1,5 +1,21 @@
 [
   {
+    "id": "alan_survivorrigged",
+    "status": "no exact channel mapping"
+  },
+  {
+    "id": "builder",
+    "status": "no exact channel mapping"
+  },
+  {
+    "id": "car_mechanic_or_plumber",
+    "status": "no exact channel mapping"
+  },
+  {
+    "id": "scientist",
+    "status": "no exact channel mapping"
+  },
+  {
     "id": "female",
     "path": "assets/npcs/animated/civilians/female.glb",
     "clips": [
@@ -48,7 +64,8 @@
       "Walk_Loop"
     ],
     "sha256": "c1c6e4a19baad067e479f8b1712cadd792911d890966ab4b51faf5558e00bc30",
-    "license": "CC0-1.0",
+    "license": "CC0 1.0",
+    "author": "Quaternius",
     "source": "https://quaternius.com/packs/universalbasecharacters.html",
     "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
     "production_approved": false,
@@ -103,7 +120,8 @@
       "Walk_Loop"
     ],
     "sha256": "e06ff422991871506a0e434771d58b91a66c078b9787412b9c50f04956035cc8",
-    "license": "CC0-1.0",
+    "license": "CC0 1.0",
+    "author": "Quaternius",
     "source": "https://quaternius.com/packs/universalbasecharacters.html",
     "animationSource": "assets/animations/quaternius/UAL1_Standard.glb",
     "production_approved": false,
