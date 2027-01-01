@@ -5,6 +5,13 @@ known={m['path']:m for m in manifest['models']}
 registry=json.loads((root/'licenses/third-party-assets.json').read_text())
 for item in registry.get('publisherChecks',[]):
  if item.get('localPath'):known[item['localPath']]=item
+derivatives=root/'assets/npcs/animated/manifest.json'
+if derivatives.exists():
+ for item in json.loads(derivatives.read_text()):
+  if item.get('path'):
+   p=root/item['path']
+   if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256']:raise SystemExit('Derivative integrity mismatch: '+item['path'])
+   known[item['path']]=item
 ext={'.glb','.gltf','.fbx','.obj','.zip','.png','.jpg','.jpeg','.webp','.ogg','.mp3','.wav','.bin','.gz'}
 rows=[]
 for name in filter(None,subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')):
