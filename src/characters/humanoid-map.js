@@ -1,18 +1,18 @@
 // Explicit aliases only; ambiguous matches are rejected rather than guessed.
 const aliases = {
  hips:['hips','pelvis'], spine:['spine','spine01'], chest:['chest','spine1','spine02'],
- upperChest:['upperchest','spine2','spine03'], neck:['neck','neck01'], head:['head'],
+ upperChest:['upperchest','spine2','spine03','spine4'], neck:['neck','neck01','neck1'], head:['head','head1'],
 };
 for (const side of ['left','right']) {
  const s=side[0];
  for (const [part,names] of Object.entries({
  shoulder:['shoulder','clavicle'], upperArm:['arm','upperarm'], lowerArm:['forearm','lowerarm'],
  hand:['hand','wrist'], upperLeg:['upleg','thigh','upperleg'], lowerLeg:['leg','calf','shin','lowerleg'],
- foot:['foot','ankle'], toe:['toebase','toe']
+ foot:['foot','ankle'], toe:['toebase','toe','toe0']
  })) aliases[side+part[0].toUpperCase()+part.slice(1)]=names.flatMap(n=>[side+n,n+side,s+n,n+s]);
 }
 export function normalizeBoneName(name){
- return name.toLowerCase().replace(/^.*[:|]/,'').replace(/^(mixamorig|armature|bip001|bip01|bip|def)[_. -]*/,'').replace(/[^a-z0-9]/g,'');
+ return name.toLowerCase().replace(/^.*[:|]/,'').replace(/^valvebiped\./,'').replace(/_\d+(?:_\d+)?$/,(suffix,offset,whole)=> /^(?:spine|neck)_0[123]$/.test(whole)?suffix:'').replace(/^(mixamorig|armature|bip001|bip01|bip|def)[_. -]*/,'').replace(/[^a-z0-9]/g,'');
 }
 export function mapHumanoidBones(root){
  const candidates=new Map();
