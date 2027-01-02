@@ -1,0 +1,48 @@
+name: Browser preview deployment
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/browser-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-preview
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: development/npc-stabilisation
+          path: preview-source
+      - run: |
+          mkdir -p /tmp/site/preview
+          git archive HEAD | tar -x -C /tmp/site
+          git -C preview-source archive HEAD | tar -x -C /tmp/site/preview
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/site/preview/index.html')
+          s=p.read_text()
+          guard="""<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://esm.sh https://cdn.jsdelivr.net blob: data:"><script>(()=>{const p=Storage.prototype,g=p.getItem,w=p.setItem,r=p.removeItem,k=p.key;const prefix='le-preview:';p.getItem=function(key){return g.call(this,prefix+key)};p.setItem=function(key,value){return w.call(this,prefix+key,value)};p.removeItem=function(key){return r.call(this,prefix+key)};p.clear=function(){for(let i=this.length-1;i>=0;i--){const key=k.call(this,i);if(key?.startsWith(prefix))r.call(this,key)}}})();</script>"""
+          s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">'+guard,1)
+          s=s.replace('>R20.4e</small>','>Development preview · guest saves isolated</small>')
+          p.write_text(s)
+          p=Path('/tmp/site/preview/src/account/account.js')
+          s=p.read_text()
+          s=s[:s.index('sb.auth.onAuthStateChange((event)')]+"msg('Development preview · guest saves isolated');slots();"
+          p.write_text(s)
+          PY
+          rm -rf /tmp/site/.github /tmp/site/preview/.github
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/site
+      - uses: actions/deploy-pages@v4
+        id: deploy
