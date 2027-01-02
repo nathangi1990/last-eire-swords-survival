@@ -1,0 +1,3 @@
+const profiles={town:['Cooperative','materials'],ridge:['Protective','defence'],rivervalley:['Resourceful','water'],boroimhe:['Supportive','medical'],airside:['Industrial','materials'],manor:['Community-minded','food'],brackenstown:['Protective','defence'],applewood:['Agricultural','food'],centre:['Fortified','defence'],balheary:['Resourceful','water'],malahide:['Trading','materials'],airport:['Resourceful','materials']};
+export function factionProfile(key){const [personality,speciality]=profiles[key]||['Adaptable','food'];return {personality,speciality}}
+export function factionProduction(key,rates){const {speciality}=factionProfile(key);return {...rates,[speciality]:(rates[speciality]||0)+1}}
