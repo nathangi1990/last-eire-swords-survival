@@ -4,7 +4,9 @@ import {mapHumanoidBones} from './humanoid-map.js';
 export function retargetHumanoid(THREE,source,target,clips){
  const a=mapHumanoidBones(source),b=mapHumanoidBones(target);
  for(const [label,m] of [['source',a],['target',b]]) {
- if(m.missing.length||m.ambiguous.length)throw Error(label+' incomplete humanoid mapping: '+[...m.missing,...m.ambiguous].join(', '));
+ const blocking=m.ambiguous.filter(role=>role!=='upperChest');
+ if(m.missing.length||blocking.length)throw Error(label+' incomplete humanoid mapping: '+[...m.missing,...blocking].join(', '));
+ // Optional ambiguous upper chest remains unmapped; never guess a joint.
  }
  source.updateMatrixWorld(true);target.updateMatrixWorld(true);
  const mappings=new Map();
