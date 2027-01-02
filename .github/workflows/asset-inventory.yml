@@ -1,0 +1,22 @@
+name: Asset inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/asset-inventory.mjs'
+      - '.github/workflows/asset-inventory.yml'
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/asset-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-inventory
+          path: test-results/asset-inventory.json
+          retention-days: 7
