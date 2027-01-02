@@ -1,4 +1,5 @@
 name: Browser preview deployment
+# Preview revision: deb3d5744 — named NPC orientation and convoy animation LOD
 on:
   push:
     branches: [main]
