@@ -1,0 +1,20 @@
+name: NPC Blender inspection
+on:
+  push:
+    branches: [development/npc-stabilisation]
+    paths: ['tools/inspect_npc_geometry.py', '.github/workflows/npc-blender.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: blender --version
+      - run: blender -b --python-exit-code 1 --python tools/inspect_npc_geometry.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-geometry
+          path: npc-geometry.json
