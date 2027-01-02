@@ -31,7 +31,12 @@ function legacyCivilian(loader,id,loadArchive,THREE){
  if(!templates.has('universal-source'))templates.set('universal-source',archiveModel(loader,loadArchive,'./assets/animations/packs/Last_Eire_Animation_Assets.zip','UAL1_Standard.glb').catch(e=>{templates.delete('universal-source');throw e}));
  const source=await templates.get('universal-source');
  const animationModule=await import('./retarget.js?v=startup-64');
+ try {
  target.animations=animationModule.retargetRotations(THREE,source.scene,target.scene,source.animations);
+ } catch(error) {
+ const humanoid=await import('./humanoid-retarget.js');
+ target.animations=humanoid.retargetHumanoid(THREE,source.scene,target.scene,source.animations);
+ }
  if(!target.animations.some(c=>/idle/i.test(c.name))||!target.animations.some(c=>/walk/i.test(c.name)))throw Error('Missing retargeted locomotion');
  return target;
  })().catch(e=>{templates.delete(key);throw e}));
