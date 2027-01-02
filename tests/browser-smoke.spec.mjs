@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test('account gateway and isolated guest slots',async({page},info)=>{
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('button',{name:'Continue as guest'})).toBeVisible({timeout:60000});
+  await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Continue as guest'}).click();
+  for(let i=1;i<=3;i++)await expect(page.getByRole('button',{name:'Slot '+i+' · New game'})).toBeVisible();
+  await page.evaluate(()=>localStorage.setItem('le-r190-guest-slot-1',JSON.stringify({data:{},updated_at:new Date().toISOString()})));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:60000});
+  await expect(page.getByRole('button',{name:/Slot 1 · Continue/})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Slot 2 · New game'})).toBeVisible();
+  await page.screenshot({path:info.outputPath('guest-slots.png')});
+  expect(errors).toEqual([]);
+});
+test('guest world startup and survival entry',async({page},info)=>{
+  test.setTimeout(240000);
+  await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:60000});
+  page.on('dialog',d=>d.accept());
+  await page.getByRole('button',{name:'Slot 1 · New game'}).click();
+  await expect(page.locator('#gateway')).toBeHidden({timeout:180000});
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('#play')).toBeVisible();
+  await page.screenshot({path:info.outputPath('world-menu.png')});
+  await page.locator('#play').click();
+  await expect(page.locator('#hud')).toBeVisible({timeout:30000});
+  await page.screenshot({path:info.outputPath('survival.png')});
+});
