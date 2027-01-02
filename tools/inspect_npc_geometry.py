@@ -44,3 +44,7 @@ for path in sorted(Path("assets/npcs").rglob("*")):
 Path("npc-geometry.json").write_text(json.dumps(results, indent=2))
 if not results:
     raise RuntimeError("No NPC models located")
+
+errors = [key for key, value in results.items() if "error" in value]
+if errors:
+    raise RuntimeError("NPC import failures: " + ", ".join(errors))
