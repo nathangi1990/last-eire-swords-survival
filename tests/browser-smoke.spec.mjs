@@ -28,4 +28,14 @@ test('guest world startup and survival entry',async({page},info)=>{
   await page.locator('#play').click();
   await expect(page.locator('#hud')).toBeVisible({timeout:30000});
   await page.screenshot({path:info.outputPath('survival.png')});
+  const samples=await page.evaluate(()=>new Promise(resolve=>{
+    const frames=[];let previous=performance.now(),start=previous;
+    function frame(now){frames.push(now-previous);previous=now;if(now-start<20000)requestAnimationFrame(frame);else{const sorted=frames.slice().sort((a,b)=>a-b);resolve({frames:frames.length,elapsedMs:now-start,meanFps:frames.length*1000/(now-start),p95FrameMs:sorted[Math.floor((sorted.length-1)*.95)],viewport:{width:innerWidth,height:innerHeight},devicePixelRatio});}}
+    requestAnimationFrame(frame);
+  }));
+  await info.attach('frame-timing',{body:JSON.stringify(samples,null,2),contentType:'application/json'});
+  await expect(page.locator('#hud')).toBeVisible();
+  await page.locator('#exit').click();
+  await expect(page.locator('#menu')).toBeVisible({timeout:30000});
+
 });
