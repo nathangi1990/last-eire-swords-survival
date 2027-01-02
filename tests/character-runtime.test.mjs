@@ -14,3 +14,8 @@ test('convoy crew and one-time delivery reward integration remain wired',()=>{co
 import {factionProfile,factionProduction} from '../src/characters/faction-profile.js';
 test('faction specialties are stable and production preserves input',()=>{const rates={food:4,water:3,materials:2};assert.equal(factionProfile('applewood').personality,'Agricultural');assert.deepEqual(factionProduction('applewood',rates),{food:5,water:3,materials:2});assert.equal(rates.food,4);assert.equal(factionProduction('airside',rates).materials,3)});
 test('convoy ambush is guarded by persisted shipment flag',()=>{const s=readFileSync('src/world/world.js','utf8');assert.ok(s.includes("j.ambush||"));assert.ok(s.includes("j.ambush=true;saveStory()"))});
+
+import {diplomacyDecision,resourceRequest} from '../src/characters/faction-diplomacy.js';
+test('autonomous trade respects trust, rivalry and suspension',()=>{const p={standing:65,trustA:45,trustB:45};assert.equal(diplomacyDecision(p),'trade');assert.equal(diplomacyDecision({...p,rival:true}),null);assert.equal(diplomacyDecision({...p,rival:true,peace:true}),'trade');assert.equal(diplomacyDecision({...p,suspended:true}),null)});
+test('alliances require trade, mutual trust and pacts',()=>{const p={standing:85,trade:true,trustA:75,trustB:75,pactA:true,pactB:true};assert.equal(diplomacyDecision(p),'alliance');assert.equal(diplomacyDecision({...p,pactB:false}),null)});
+test('resource requests require surplus and shortage',()=>{assert.equal(resourceRequest({food:55,water:40},{food:25,water:10}),'food');assert.equal(resourceRequest({food:54},{food:25}),null)});
