@@ -58,11 +58,28 @@ for o in meshes:
    group=o.vertex_groups.get(b.name) or o.vertex_groups.new(name=b.name)
    group.add([v.index],w/sum(weights),'REPLACE')
  assert all(any(g.weight>0 for g in v.groups) for v in o.data.vertices), 'Unweighted vertices: '+o.name
-for frame in (1,7,13,19,25):
- for side,sign in [('Left',1),('Right',-1)]:
-  for name,amp in [('UpLeg',.3),('Arm',.18)]:
-   b=rig.pose.bones[side+name];b.rotation_mode='XYZ';b.rotation_euler.x=sign*amp*math.sin((frame-1)*math.pi/12);b.keyframe_insert(data_path='rotation_euler',frame=frame)
-rig.animation_data.action.name='PrototypeWalk'
-bpy.context.scene.frame_start=1;bpy.context.scene.frame_end=25
+def clip(name,frames,pose):
+ action=bpy.data.actions.new(name)
+ rig.animation_data_create()
+ rig.animation_data.action=action
+ for frame in frames:
+  for b in rig.pose.bones:
+   b.rotation_mode='XYZ'
+   b.rotation_euler=pose(b.name,(frame-1)/(frames[-1]-1))
+   b.keyframe_insert(data_path='rotation_euler',frame=frame,group=b.name)
+ rig.animation_data.action=None
+ track=rig.animation_data.nla_tracks.new()
+ track.name=name
+ track.strips.new(name,1,action)
+ track.mute=True
+def gait(name,t,amp):
+ sign=1 if name.startswith('Left') else -1
+ wave=math.sin(t*2*math.pi)*sign
+ return (amp*wave if name.endswith('UpLeg') else -.6*amp*wave if name.endswith('Arm') and not name.endswith('ForeArm') else 0,0,0)
+clip('PrototypeWalk',[1,7,13,19,25],lambda n,t:gait(n,t,.3))
+clip('PrototypeRun',[1,5,9,13,17],lambda n,t:gait(n,t,.6))
+clip('PrototypeIdle',[1,16,31],lambda n,t:(.025*math.sin(t*2*math.pi) if n=='Chest' else 0,0,0))
+for track in rig.animation_data.nla_tracks:track.mute=False
+bpy.context.scene.frame_start=1;bpy.context.scene.frame_end=31
 dst.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(dst),export_format='GLB',export_animations=True)
