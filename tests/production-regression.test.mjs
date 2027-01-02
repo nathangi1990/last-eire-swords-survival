@@ -50,3 +50,15 @@ test('uploaded character archives contain required animated models',()=>{
  }
  for(const archive of ['assets/animations/packs/Last_Eire_Animation_Assets.zip','assets/npcs/packs/Last_Eire_NPC_Rigged_01.zip','assets/npcs/packs/Last_Eire_NPC_Rigged_02.zip'])assert.equal(spawnSync('unzip',['-tq',archive]).status,0,archive);
 });
+
+test('generated named NPC archive contains seven skinned animated models',()=>{
+ const p='assets/characters/named-npcs/rigged/Named_NPC_Rigs.zip';
+ const list=spawnSync('unzip',['-Z1',p],{encoding:'utf8'});assert.equal(list.status,0,list.stderr);
+ for(const id of ['Jed_textured','Niall_textured','John_textured','JohnDad_textured','Joe_textured','Eoin_textured','Lilo']){
+ const entry=list.stdout.split(/\r?\n/).find(n=>n.split('/').pop()===id+'.glb');assert.ok(entry,id);
+ const r=spawnSync('unzip',['-p',p,entry],{maxBuffer:32*1024*1024});assert.equal(r.status,0,id);
+ const b=r.stdout;assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
+ const d=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.ok(d.skins?.some(s=>s.joints.length>=17),id);assert.ok(d.animations?.some(a=>a.channels.length),id);
+ assert.ok(d.meshes.some(m=>m.primitives.some(p=>p.attributes.JOINTS_0!==undefined&&p.attributes.WEIGHTS_0!==undefined)),id+' skin attributes');
+ }
+});
