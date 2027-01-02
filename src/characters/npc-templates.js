@@ -5,7 +5,8 @@ export function npcChoice(role,index=0){
  return roles[role]||['casual-man','casual-woman','business-man','runner-woman'][Math.abs(index)%4];
 }
 export function npcTemplate(loader,role,index,loadArchive,THREE){
- if(THREE&&new URLSearchParams(location.search).has('legacyNPCs')&&['Farmer','Cook'].includes(role)&&index%3===0)return legacyCivilian(loader,role==='Cook'?'female':'male',loadArchive,THREE).catch(e=>{console.warn('Legacy civilian fallback',e);return npcTemplate(loader,role,index,loadArchive)});
+ const legacyId=legacyOccupation(role,index);
+ if(THREE&&new URLSearchParams(location.search).has('legacyNPCs')&&legacyId)return legacyCivilian(loader,legacyId,loadArchive,THREE).catch(e=>{console.warn('Legacy civilian fallback',e);return npcTemplate(loader,role,index,loadArchive)});
  const id=npcChoice(role,index);
  if(!templates.has(id))templates.set(id,(async()=>{
  const files=await loadArchive('./assets/npcs/packs/Last_Eire_NPC_Animated.zip');
@@ -24,10 +25,13 @@ async function archiveModel(loader,loadArchive,path,filename){
  if(!key)throw Error('Missing '+filename);
  const b=files[key];return loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }
-function legacyCivilian(loader,id,loadArchive,THREE){
+export function legacyOccupation(role,index=0){
+ return {Farmer:'male',Cook:'female',Builder:'builder',Mechanic:'car_mechanic_or_plumber',Guard:'alan_survivorrigged'}[role]||null;
+}
+export function legacyCivilian(loader,id,loadArchive,THREE){
  const key='legacy-'+id;
  if(!templates.has(key))templates.set(key,(async()=>{
- const target=await archiveModel(loader,loadArchive,'./assets/npcs/packs/Last_Eire_NPC_Rigged_01.zip',id+'.glb');
+ const target=await archiveModel(loader,loadArchive,'./assets/npcs/packs/Last_Eire_NPC_Rigged_'+(['male','female'].includes(id)?'01':'02')+'.zip',id+'.glb');
  if(!templates.has('universal-source'))templates.set('universal-source',archiveModel(loader,loadArchive,'./assets/animations/packs/Last_Eire_Animation_Assets.zip','UAL1_Standard.glb').catch(e=>{templates.delete('universal-source');throw e}));
  const source=await templates.get('universal-source');
  const animationModule=await import('./retarget.js?v=startup-64');
