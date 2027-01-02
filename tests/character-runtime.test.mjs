@@ -10,3 +10,7 @@ test('Lilo follows at bounded speed and stops nearby',()=>{const d={x:0,z:0};ass
 test('Lilo tracks nearest infected within alert radius',()=>{assert.equal(nearestDanger({x:0,z:0},[{position:{x:20,z:0}}]),null);assert.equal(nearestDanger({x:0,z:0},[{position:{x:8,z:0}},{position:{x:3,z:0}}]).distance,3)});
 
 test('convoy crew and one-time delivery reward integration remain wired',()=>{const s=readFileSync('src/world/world.js','utf8');for(const marker of ["convoyCrew(g,'male'","convoyCrew(g,'alan_survivorrigged'","c.mixer.uncacheRoot(c.model)","j.protection==='secured'&&amount","j.protection='rewarded'","j.protection='secured'"])assert.ok(s.includes(marker),marker)});
+
+import {factionProfile,factionProduction} from '../src/characters/faction-profile.js';
+test('faction specialties are stable and production preserves input',()=>{const rates={food:4,water:3,materials:2};assert.equal(factionProfile('applewood').personality,'Agricultural');assert.deepEqual(factionProduction('applewood',rates),{food:5,water:3,materials:2});assert.equal(rates.food,4);assert.equal(factionProduction('airside',rates).materials,3)});
+test('convoy ambush is guarded by persisted shipment flag',()=>{const s=readFileSync('src/world/world.js','utf8');assert.ok(s.includes("j.ambush||"));assert.ok(s.includes("j.ambush=true;saveStory()"))});
