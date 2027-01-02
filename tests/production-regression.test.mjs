@@ -34,3 +34,19 @@ test('NPC and infected GLB assets have valid containers',()=>{
   console.log(p+' meshes='+doc.meshes.length+' skins='+(doc.skins?.length||0)+' animations='+(doc.animations||[]).map(a=>a.name||'unnamed').join(','));
  }
 });
+
+test('uploaded character archives contain required animated models',()=>{
+ const p='assets/npcs/packs/Last_Eire_NPC_Animated.zip';
+ const result=spawnSync('unzip',['-Z1',p],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
+ const names=result.stdout.trim().split(/\r?\n/);
+ for(const id of ['casual-man','casual-woman','business-man','construction-worker','soldier','doctor','runner-woman']){
+ const entry=names.find(n=>n.split('/').pop()===id+'.glb');assert.ok(entry,id);
+ const b=spawnSync('unzip',['-p',p,entry],{maxBuffer:32*1024*1024});
+ assert.equal(b.status,0,id);assert.equal(b.stdout.toString('ascii',0,4),'glTF',id);
+ const doc=JSON.parse(b.stdout.toString('utf8',20,20+b.stdout.readUInt32LE(12)));
+ assert.ok(doc.skins?.length,id+' skin');assert.ok(doc.animations?.length,id+' animations');
+ console.log(id,doc.animations.map(a=>a.name));
+ }
+ for(const archive of ['assets/animations/packs/Last_Eire_Animation_Assets.zip','assets/npcs/packs/Last_Eire_NPC_Rigged_01.zip','assets/npcs/packs/Last_Eire_NPC_Rigged_02.zip'])assert.equal(spawnSync('unzip',['-tq',archive]).status,0,archive);
+});
