@@ -16,10 +16,10 @@ try{
  await page.getByRole('button',{name:'Character preview & animations'}).click();
  const close=page.getByRole('button',{name:'✕ Close Preview'});
  await close.waitFor({state:'visible'});
- const timing=await page.evaluate(()=>new Promise(resolve=>{let start=performance.now(),frames=0;function tick(t){frames++;if(t-start>=2000)resolve({frames,elapsedMs:t-start});else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
+ const models=[];for(let i=0;i<6;i++){await page.locator('select').filter({has:page.locator('option',{hasText:'Rigged NPC: Female civilian'})}).selectOption(String(i));await page.getByText(/Asset loaded · [1-9][0-9]* animation clips · [1-9][0-9]* bones/).waitFor({timeout:90000});models.push(await page.getByText(/Asset loaded · /).textContent());await page.screenshot({path:'browser-results/'+name+'-model-'+i+'.png'})}const timing=await page.evaluate(()=>new Promise(resolve=>{let start=performance.now(),frames=0;function tick(t){frames++;if(t-start>=2000)resolve({frames,elapsedMs:t-start});else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
  await page.screenshot({path:'browser-results/'+name+'-preview.png'});
  await close.click();await close.waitFor({state:'hidden'});
- results.push({name,passed:true,timing,errors});
+ results.push({name,passed:true,timing,models,errors});
  }catch(e){results.push({name,passed:false,error:e.message,errors});await page.screenshot({path:'browser-results/'+name+'-failure.png'}).catch(()=>{})}finally{await context.close()}
  }
 }finally{await browser.close();await writeFile('browser-results/report.json',JSON.stringify(results,null,2))}
