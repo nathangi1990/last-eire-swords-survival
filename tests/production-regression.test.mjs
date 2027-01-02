@@ -15,3 +15,20 @@ test('character and save stabilisation safeguards',()=>{
  assert.ok(account.includes('while(dirty&&started)'));
  assert.ok(account.includes('if(!dirty&&!saving)location.reload()'));
 });
+
+test('NPC and infected GLB assets have valid containers',()=>{
+ const registry=read('src/characters/npc-model-registry.js');
+ const paths=[...registry.matchAll(/"path":\s*"([^"]+\.glb)"/g)].map(m=>m[1]);
+ assert.ok(paths.length>=10);
+ for(const name of ['walker','runner','crawler','brute','woman','worker','nurse','office-worker','soldier','bloated','prisoner'])paths.push('assets/characters/zombies/vinish/zombie-'+name+'.glb');
+ for(const p of paths){
+  const b=readFileSync(p);assert.ok(b.length>=20,p);
+  assert.equal(b.toString('ascii',0,4),'glTF',p);
+  assert.equal(b.readUInt32LE(4),2,p);
+  assert.equal(b.readUInt32LE(8),b.length,p);
+  const n=b.readUInt32LE(12);assert.ok(n<=b.length-20,p);
+  const doc=JSON.parse(b.toString('utf8',20,20+n));
+  assert.ok(doc.meshes?.length,p+' missing meshes');
+  console.log(p+' meshes='+doc.meshes.length+' skins='+(doc.skins?.length||0)+' animations='+(doc.animations||[]).map(a=>a.name||'unnamed').join(','));
+ }
+});
