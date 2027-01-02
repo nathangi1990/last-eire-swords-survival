@@ -1,5 +1,5 @@
 import * as T from 'https://esm.sh/three@0.170.0';
-import {retargetRotations} from './retarget.js';
+import {retargetRotations} from './retarget.js?v=startup-59';
 const templates=new Map();
 export function npcChoice(role,index=0){
  const roles={Medic:'doctor',Builder:'construction-worker',Mechanic:'construction-worker',Electrician:'construction-worker',Guard:'soldier',Scavenger:'runner-woman',Trader:'business-man',Leader:'business-man',Farmer:'casual-man',Cook:'casual-woman'};
