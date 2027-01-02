@@ -1,5 +1,4 @@
 import * as T from 'https://esm.sh/three@0.170.0';
-import {retargetRotations} from './retarget.js?v=startup-59';
 const templates=new Map();
 export function npcChoice(role,index=0){
  const roles={Medic:'doctor',Builder:'construction-worker',Mechanic:'construction-worker',Electrician:'construction-worker',Guard:'soldier',Scavenger:'runner-woman',Trader:'business-man',Leader:'business-man',Farmer:'casual-man',Cook:'casual-woman'};
@@ -31,7 +30,8 @@ function legacyCivilian(loader,id,loadArchive,THREE){
  const target=await archiveModel(loader,loadArchive,'./assets/npcs/packs/Last_Eire_NPC_Rigged_01.zip',id+'.glb');
  if(!templates.has('universal-source'))templates.set('universal-source',archiveModel(loader,loadArchive,'./assets/animations/packs/Last_Eire_Animation_Assets.zip','UAL1_Standard.glb').catch(e=>{templates.delete('universal-source');throw e}));
  const source=await templates.get('universal-source');
- target.animations=retargetRotations(THREE,source.scene,target.scene,source.animations);
+ const animationModule=await import('./retarget.js?v=startup-64');
+ target.animations=animationModule.retargetRotations(THREE,source.scene,target.scene,source.animations);
  if(!target.animations.some(c=>/idle/i.test(c.name))||!target.animations.some(c=>/walk/i.test(c.name)))throw Error('Missing retargeted locomotion');
  return target;
  })().catch(e=>{templates.delete(key);throw e}));
