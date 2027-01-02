@@ -19,3 +19,6 @@ import {diplomacyDecision,resourceRequest} from '../src/characters/faction-diplo
 test('autonomous trade respects trust, rivalry and suspension',()=>{const p={standing:65,trustA:45,trustB:45};assert.equal(diplomacyDecision(p),'trade');assert.equal(diplomacyDecision({...p,rival:true}),null);assert.equal(diplomacyDecision({...p,rival:true,peace:true}),'trade');assert.equal(diplomacyDecision({...p,suspended:true}),null)});
 test('alliances require trade, mutual trust and pacts',()=>{const p={standing:85,trade:true,trustA:75,trustB:75,pactA:true,pactB:true};assert.equal(diplomacyDecision(p),'alliance');assert.equal(diplomacyDecision({...p,pactB:false}),null)});
 test('resource requests require surplus and shortage',()=>{assert.equal(resourceRequest({food:55,water:40},{food:25,water:10}),'food');assert.equal(resourceRequest({food:54},{food:25}),null)});
+
+import {specialistBenefits} from '../src/characters/specialist-benefits.js';
+test('specialist benefits preserve legacy saves and require completed contracts',()=>{assert.deepEqual(specialistBenefits({jed:{stage:'complete'}}),{});assert.deepEqual(specialistBenefits({jed:{stage:'complete',requests:3},niall:{stage:'complete',requests:4},joe:{stage:'briefed',requests:9}}),{materials:1,electricity:2});assert.deepEqual(specialistBenefits({eoin:{stage:'complete',requests:2}}),{})});
