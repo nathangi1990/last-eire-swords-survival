@@ -1,0 +1,23 @@
+name: NPC development regression
+on:
+  push:
+    branches: [development/npc-stabilisation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/characters/humanoid-retarget.js
+      - run: node --test tests/production-regression.test.mjs tests/legacy-rig.test.mjs tests/character-runtime.test.mjs tests/humanoid-map.test.mjs
+      - run: python3 tools/audit_npc_glb.py > npc-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npc-audit
+          path: npc-audit.json
