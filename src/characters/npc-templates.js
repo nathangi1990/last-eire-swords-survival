@@ -1,3 +1,5 @@
+import * as T from 'https://esm.sh/three@0.170.0';
+import {retargetRotations} from './retarget.js';
 import {retargetRotations} from './retarget.js';
 const templates=new Map();
 export function npcChoice(role,index=0){
