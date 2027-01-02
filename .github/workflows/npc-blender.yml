@@ -11,10 +11,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender
-      - run: blender --version
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - run: blender -b --python-exit-code 1 --python tools/inspect_npc_geometry.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: npc-geometry
           path: npc-geometry.json
