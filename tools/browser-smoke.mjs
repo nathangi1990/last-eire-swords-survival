@@ -13,7 +13,9 @@ try{
  await page.getByRole('button',{name:'Continue as guest'}).click({timeout:90000});
  await page.getByRole('button',{name:/Slot 1.*New game/}).click();
  await page.getByRole('button',{name:'Enter survival',exact:true}).click({timeout:90000});
- await page.locator('#named-survivors').click({timeout:120000});
+ await page.getByRole('button',{name:'Open gameplay menu'}).click({timeout:90000});
+ await page.getByRole('button',{name:'Player',exact:true}).click();
+ await page.getByRole('button',{name:'Named survivors',exact:true}).filter({visible:true}).click({timeout:30000});
  await page.getByRole('button',{name:'Character preview & animations'}).click();
  const close=page.getByRole('button',{name:'✕ Close Preview'});
  await close.waitFor({state:'visible'});
