@@ -26,7 +26,7 @@ async function archiveModel(loader,loadArchive,path,filename){
  const b=files[key];return loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }
 export function legacyOccupation(role,index=0){
- return {Farmer:'male',Cook:'female',Builder:'builder',Mechanic:'car_mechanic_or_plumber',Guard:'alan_survivorrigged'}[role]||null;
+ return {Farmer:'male',Cook:'female',Medic:'scientist',Builder:'builder',Mechanic:'car_mechanic_or_plumber',Guard:'alan_survivorrigged'}[role]||null;
 }
 export function legacyCivilian(loader,id,loadArchive,THREE){
  const key='legacy-'+id;
