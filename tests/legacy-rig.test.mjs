@@ -9,3 +9,15 @@ test('legacy civilian skeletons match universal animation bone names',()=>{
  const listing=spawnSync('unzip',['-Z1',zip],{encoding:'utf8'}).stdout.split(/\r?\n/);
  for(const id of ['female','male']){const entry=listing.find(n=>n.split('/').pop()===id+'.glb');assert.ok(entry,id);const target=readGLB(zip,entry);assert.deepEqual(bones(target),bones(source));console.log(id,'matching bones',bones(target).length,'source clips',source.animations.length);}
 });
+
+import {candidateBoneMap} from '../src/characters/bone-map.js';
+test('report actual legacy custom skeleton mapping coverage',()=>{
+ const source=readGLB('assets/animations/packs/Last_Eire_Animation_Assets.zip','quaternius/Unreal-Godot/UAL1_Standard.glb');
+ const wanted=['scientist','builder','alan_survivorrigged','car_mechanic_or_plumber'];
+ const found=new Set();
+ for(const zip of ['assets/npcs/packs/Last_Eire_NPC_Rigged_01.zip','assets/npcs/packs/Last_Eire_NPC_Rigged_02.zip']){
+ const entries=spawnSync('unzip',['-Z1',zip],{encoding:'utf8'}).stdout.split(/\r?\n/);
+ for(const id of wanted){const entry=entries.find(n=>n.split('/').pop().toLowerCase()===id+'.glb');if(!entry)continue;const target=readGLB(zip,entry);const report=candidateBoneMap(bones(source),bones(target));console.log(JSON.stringify({id,...report}));found.add(id);}
+ }
+ assert.equal(found.size,wanted.length,'All four custom rigs must be inspected');
+});
