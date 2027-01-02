@@ -46,7 +46,7 @@ bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 for o in meshes:
  assert any(m.type=='ARMATURE' and m.object==rig for m in o.modifiers),o.name
  assert all(any(g.weight>0 for g in v.groups) for v in o.data.vertices), 'Unweighted vertices: '+o.name
-for frame in (1,13,25):
+for frame in (1,7,13,19,25):
  for side,sign in [('Left',1),('Right',-1)]:
   for name,amp in [('UpLeg',.3),('Arm',.18)]:
    b=rig.pose.bones[side+name];b.rotation_mode='XYZ';b.rotation_euler.x=sign*amp*math.sin((frame-1)*math.pi/12);b.keyframe_insert(data_path='rotation_euler',frame=frame)
