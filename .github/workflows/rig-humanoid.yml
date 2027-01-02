@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/rig-humanoid.yml'
       - 'tools/rig_humanoid.py'
+      - 'tools/rig_dog.py'
 jobs:
   rig:
     runs-on: ubuntu-24.04
@@ -22,6 +23,11 @@ jobs:
             blender -b --python-exit-code 1 -P tools/rig_humanoid.py -- "$model" "$PWD/rig-results/$name.glb" > "rig-results/$name.log" 2>&1 || echo "Rig failed: $name"
           done
           test -n "$(find rig-results -name '*.glb' -size +0c -print -quit)"
+      - name: Generate Lilo quadruped prototype
+        if: always()
+        run: |
+          mkdir -p rig-results
+          blender -b --python-exit-code 1 -P tools/rig_dog.py -- assets/characters/named-npcs/lilo/DogLilo_textured.glb "$PWD/rig-results/Lilo.glb" > rig-results/Lilo.log 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
