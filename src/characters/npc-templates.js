@@ -6,7 +6,7 @@ export function npcChoice(role,index=0){
  return NPC_MODELS.find(m=>m.id===id);
 }
 export function npcTemplate(loader,role,index){
- const m=npcChoice(role,index);if(!m)return Promise.resolve(null);
+ const m=npcChoice(role,index);if(!m||!m.enabled)return Promise.resolve(null);
  if(!templates.has(m.id))templates.set(m.id,loader.loadAsync('./'+m.path).then(asset=>{
  let mesh=false;asset.scene?.traverse(o=>{if(o.isMesh)mesh=true});
  if(!mesh)throw Error('NPC asset has no mesh: '+m.id);
