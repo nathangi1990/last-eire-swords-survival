@@ -1,13 +1,12 @@
 import * as T from 'https://esm.sh/three@0.170.0';
 import {retargetRotations} from './retarget.js';
-import {retargetRotations} from './retarget.js';
 const templates=new Map();
 export function npcChoice(role,index=0){
  const roles={Medic:'doctor',Builder:'construction-worker',Mechanic:'construction-worker',Electrician:'construction-worker',Guard:'soldier',Scavenger:'runner-woman',Trader:'business-man',Leader:'business-man',Farmer:'casual-man',Cook:'casual-woman'};
  return roles[role]||['casual-man','casual-woman','business-man','runner-woman'][Math.abs(index)%4];
 }
 export function npcTemplate(loader,role,index,loadArchive,THREE){
- if(THREE&&['Farmer','Cook'].includes(role)&&index%3===0)return legacyCivilian(loader,role==='Cook'?'female':'male',loadArchive,THREE).catch(e=>{console.warn('Legacy civilian fallback',e);return npcTemplate(loader,role,index,loadArchive)});
+ if(THREE&&new URLSearchParams(location.search).has('legacyNPCs')&&['Farmer','Cook'].includes(role)&&index%3===0)return legacyCivilian(loader,role==='Cook'?'female':'male',loadArchive,THREE).catch(e=>{console.warn('Legacy civilian fallback',e);return npcTemplate(loader,role,index,loadArchive)});
  const id=npcChoice(role,index);
  if(!templates.has(id))templates.set(id,(async()=>{
  const files=await loadArchive('./assets/npcs/packs/Last_Eire_NPC_Animated.zip');
