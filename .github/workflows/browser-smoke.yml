@@ -1,0 +1,51 @@
+name: Browser gameplay smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/browser-smoke.spec.mjs'
+      - '.github/workflows/browser-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: desktop-chromium
+            browser: chromium
+          - profile: desktop-firefox
+            browser: firefox
+          - profile: android-chrome
+            browser: chromium
+          - profile: iphone-webkit
+            browser: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @playwright/test@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          cat > playwright.config.mjs <<'EOF'
+          import {defineConfig,devices} from '@playwright/test';
+          export default defineConfig({testDir:'./tests',testMatch:'browser-smoke.spec.mjs',workers:1,use:{trace:'retain-on-failure'},projects:[
+          {name:'desktop-chromium',use:{...devices['Desktop Chrome'],launchOptions:{args:['--enable-unsafe-swiftshader']}}},
+          {name:'desktop-firefox',use:{...devices['Desktop Firefox']}},
+          {name:'android-chrome',use:{...devices['Pixel 7'],launchOptions:{args:['--enable-unsafe-swiftshader']}}},
+          {name:'iphone-webkit',use:{...devices['iPhone 13']}}
+          ],webServer:{command:'python3 -m http.server 8080',url:'http://127.0.0.1:8080',timeout:30000}});
+          EOF
+          npx playwright test --project=${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.profile }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
