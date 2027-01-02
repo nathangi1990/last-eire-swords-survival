@@ -1,0 +1,29 @@
+name: Experimental humanoid rigging
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rig-humanoid.yml'
+      - 'tools/rig_humanoid.py'
+jobs:
+  rig:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Generate named humanoid prototypes
+        shell: bash
+        run: |
+          mkdir -p rig-results
+          for model in assets/characters/named-npcs/*/*_textured.glb; do
+            case "$model" in */lilo/*) continue;; esac
+            name=$(basename "$model" .glb)
+            blender -b --python-exit-code 1 -P tools/rig_humanoid.py -- "$model" "$PWD/rig-results/$name.glb" > "rig-results/$name.log" 2>&1 || echo "Rig failed: $name"
+          done
+          test -n "$(find rig-results -name '*.glb' -size +0c -print -quit)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-humanoid-rigs
+          path: rig-results/
