@@ -22,3 +22,5 @@ test('resource requests require surplus and shortage',()=>{assert.equal(resource
 
 import {specialistBenefits} from '../src/characters/specialist-benefits.js';
 test('specialist benefits preserve legacy saves and require completed contracts',()=>{assert.deepEqual(specialistBenefits({jed:{stage:'complete'}}),{});assert.deepEqual(specialistBenefits({jed:{stage:'complete',requests:3},niall:{stage:'complete',requests:4},joe:{stage:'briefed',requests:9}}),{materials:1,electricity:2});assert.deepEqual(specialistBenefits({eoin:{stage:'complete',requests:2}}),{})});
+
+test('asset recovery and preview cleanup remain wired',()=>{const n=readFileSync('src/characters/npc-templates.js','utf8'),w=readFileSync('src/world/world.js','utf8');assert.ok(n.includes("['02','01']"));assert.ok(n.includes('filename.toLowerCase()'));for(const marker of ['Invalid animated zombie',"dedicatedZombie(name)||dedicatedZombie('walker')",'d<35&&!g.userData.residentVisual','render.forceContextLoss()','cancelAnimationFrame(frame)'])assert.ok(w.includes(marker),marker)});
