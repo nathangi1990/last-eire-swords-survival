@@ -45,6 +45,18 @@ rig.select_set(True);bpy.context.view_layer.objects.active=rig
 bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 for o in meshes:
  assert any(m.type=='ARMATURE' and m.object==rig for m in o.modifiers),o.name
+ missing=[v for v in o.data.vertices if not any(g.weight>0 for g in v.groups)]
+ print('Fallback weighting',o.name,len(missing),'of',len(o.data.vertices))
+ def distance(p,b):
+  a=rig.matrix_world@b.head_local;c=rig.matrix_world@b.tail_local;v=c-a
+  return (p-a-v*max(0,min(1,(p-a).dot(v)/max(v.length_squared,1e-12)))).length_squared
+ for v in missing:
+  p=o.matrix_world@v.co
+  nearest=sorted(rig.data.bones,key=lambda b:distance(p,b))[:2]
+  weights=[1/max(distance(p,b),1e-8) for b in nearest]
+  for b,w in zip(nearest,weights):
+   group=o.vertex_groups.get(b.name) or o.vertex_groups.new(name=b.name)
+   group.add([v.index],w/sum(weights),'REPLACE')
  assert all(any(g.weight>0 for g in v.groups) for v in o.data.vertices), 'Unweighted vertices: '+o.name
 for frame in (1,7,13,19,25):
  for side,sign in [('Left',1),('Right',-1)]:
