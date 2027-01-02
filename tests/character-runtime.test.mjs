@@ -4,3 +4,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 test('legacy retargeting runtime modules parse',()=>{for(const p of ['src/characters/retarget.js','src/characters/npc-templates.js'])assert.equal(spawnSync(process.execPath,['--check',p]).status,0,p)});
 test('legacy retargeting is opt-in and has animated fallback',()=>{const s=readFileSync('src/characters/npc-templates.js','utf8');for(const marker of ["has('legacyNPCs')","retargetRotations(THREE,source.scene,target.scene,source.animations)","return npcTemplate(loader,role,index,loadArchive)","Missing retargeted locomotion"])assert.ok(s.includes(marker),marker)});
+
+import {companionStep,nearestDanger} from '../src/characters/lilo-companion.js';
+test('Lilo follows at bounded speed and stops nearby',()=>{const d={x:0,z:0};assert.equal(companionStep(d,{x:1,z:0},.1,()=>true),null);const p=companionStep(d,{x:10,z:0},1,()=>true);assert.ok(Math.hypot(p.x,p.z)<=.321);assert.equal(companionStep(d,{x:10,z:0},.1,()=>false),null)});
+test('Lilo tracks nearest infected within alert radius',()=>{assert.equal(nearestDanger({x:0,z:0},[{position:{x:20,z:0}}]),null);assert.equal(nearestDanger({x:0,z:0},[{position:{x:8,z:0}},{position:{x:3,z:0}}]).distance,3)});
