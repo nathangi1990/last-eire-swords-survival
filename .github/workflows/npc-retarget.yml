@@ -1,0 +1,22 @@
+name: NPC actual animation compatibility
+on:
+  push:
+    branches: [development/npc-stabilisation]
+permissions:
+  contents: read
+jobs:
+  retarget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false three@0.170.0
+      - run: node --experimental-default-type=module tools/test-npc-retarget.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npc-retarget-report
+          path: npc-retarget-report.json
