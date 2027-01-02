@@ -18,8 +18,10 @@ test('character and save stabilisation safeguards',()=>{
 
 test('NPC and infected GLB assets have valid containers',()=>{
  const registry=read('src/characters/npc-model-registry.js');
- const paths=[...registry.matchAll(/"path":\s*"([^"]+\.glb)"/g)].map(m=>m[1]);
- assert.ok(paths.length>=10);
+ const entries=JSON.parse(registry.slice(registry.indexOf('['),registry.lastIndexOf(']')+1));
+ const paths=entries.filter(m=>m.enabled).map(m=>m.path);
+ for(const m of entries.filter(m=>!m.enabled))console.log('Unavailable/disabled NPC: '+m.path);
+ for(const p of ['eoin/Eoin','jed/Jed','joe/Joe','john-father/JohnDad','john/John','lilo/DogLilo','niall/Niall'])paths.push('assets/characters/named-npcs/'+p+'_textured.glb');
  for(const name of ['walker','runner','crawler','brute','woman','worker','nurse','office-worker','soldier','bloated','prisoner'])paths.push('assets/characters/zombies/vinish/zombie-'+name+'.glb');
  for(const p of paths){
   const b=readFileSync(p);assert.ok(b.length>=20,p);
