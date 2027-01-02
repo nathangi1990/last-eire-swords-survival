@@ -21,7 +21,7 @@ test('guest world startup and survival entry',async({page},info)=>{
   await page.getByRole('button',{name:'Continue as guest'}).click({timeout:60000});
   page.on('dialog',d=>d.accept());
   await page.getByRole('button',{name:'Slot 1 · New game'}).click();
-  await expect(page.locator('#gateway')).toBeHidden({timeout:180000});
+  try{await expect(page.locator('#gateway')).toBeHidden({timeout:180000});}catch(e){await info.attach('startup-diagnostics',{body:JSON.stringify(await page.evaluate(()=>({status:document.getElementById('account-status')?.textContent,engine:document.getElementById('status')?.textContent,webgl2:!!document.createElement('canvas').getContext('webgl2')})),null,2),contentType:'application/json'});await page.screenshot({path:info.outputPath('startup-failure.png')});throw e;}
   await expect(page.locator('canvas').first()).toBeVisible();
   await expect(page.locator('#play')).toBeVisible();
   await page.screenshot({path:info.outputPath('world-menu.png')});
