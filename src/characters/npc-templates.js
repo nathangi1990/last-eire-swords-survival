@@ -21,7 +21,7 @@ export function npcTemplate(loader,role,index,loadArchive,THREE){
 }
 
 async function archiveModel(loader,loadArchive,path,filename){
- const files=await loadArchive(path),key=Object.keys(files).find(k=>k.split('/').pop()===filename);
+ const files=await loadArchive(path),key=Object.keys(files).find(k=>k.split('/').pop().toLowerCase()===filename.toLowerCase());
  if(!key)throw Error('Missing '+filename);
  const b=files[key];return loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 }
@@ -31,7 +31,7 @@ export function legacyOccupation(role,index=0){
 export function legacyCivilian(loader,id,loadArchive,THREE){
  const key='legacy-'+id;
  if(!templates.has(key))templates.set(key,(async()=>{
- const target=await archiveModel(loader,loadArchive,'./assets/npcs/packs/Last_Eire_NPC_Rigged_'+(['male','female'].includes(id)?'01':'02')+'.zip',id+'.glb');
+ let target,lastError;for(const pack of (['male','female'].includes(id)?['01','02']:['02','01'])){try{target=await archiveModel(loader,loadArchive,'./assets/npcs/packs/Last_Eire_NPC_Rigged_'+pack+'.zip',id+'.glb');break}catch(e){lastError=e}}if(!target)throw lastError;
  if(!templates.has('universal-source'))templates.set('universal-source',archiveModel(loader,loadArchive,'./assets/animations/packs/Last_Eire_Animation_Assets.zip','UAL1_Standard.glb').catch(e=>{templates.delete('universal-source');throw e}));
  const source=await templates.get('universal-source');
  const animationModule=await import('./retarget.js?v=startup-64');
