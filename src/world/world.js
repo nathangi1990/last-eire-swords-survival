@@ -1,6 +1,6 @@
 import {districtJSON,districtCacheStats} from '../cache/district-cache.js';
 import {residentDetail,residentAnimationInterval} from '../rendering/resident-lod.js';
-import {npcTemplate} from '../characters/npc-templates.js';
+import {npcTemplate} from '../characters/npc-templates.js?v=startup-59';
 import {loadArchive,archiveStats} from '../cache/archive-cache.js';
 import {assetURL,shrubURL} from '../core/asset-registry.js';
 import {loadTerrain} from './terrain-engine.js';
